@@ -1,5 +1,10 @@
 [
   {
+    "cycle": "2026.3",
+    "eol": false,
+    "releaseDate": "2026-11-24"
+  },
+  {
     "cycle": "2026.2",
     "eol": false,
     "releaseDate": "2026-06-23"
@@ -11,7 +16,7 @@
   },
   {
     "cycle": "2025.3",
-    "eol": false,
+    "eol": "2026-11-24",
     "releaseDate": "2025-10-28"
   },
   {

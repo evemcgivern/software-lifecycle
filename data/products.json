@@ -4084,6 +4084,15 @@
       ]
     },
     {
+      "category": "server-app",
+      "id": "varnish",
+      "namespaces": [],
+      "title": "Varnish",
+      "vendors": [
+        "varnish_cache_project"
+      ]
+    },
+    {
       "category": "app",
       "id": "vcenter",
       "namespaces": [],
