@@ -1,6 +1,6 @@
 {
   "data_format": 2,
-  "eol_date": "2026-11-25",
+  "eol_date": "2026-11-30",
   "files": {
     "aliases.json": {
       "sha256": "d5e44680c7a63b08c773bfccc74202abfae1e7cd0d513847837814de95d8906b",
@@ -579,7 +579,7 @@
       "size": 1559
     },
     "eol/eclipse-temurin.json": {
-      "sha256": "4675d2c50bbfba8276441e60ab51921bd5fa76ec481ec68a9ea8a6510357c0c8",
+      "sha256": "bdc09235b64edf0534df02cf8fc51af71e302b2bc9d45ecf2fc37bc12e54f6ac",
       "size": 1192
     },
     "eol/elasticsearch.json": {
@@ -1431,8 +1431,8 @@
       "size": 2318
     },
     "eol/pop-os.json": {
-      "sha256": "2251e62b9d537909a80236b77fdd23f37a73ca602eef3e8339f6cdc2a83206c6",
-      "size": 971
+      "sha256": "5fc6605139107bceba83307f591d49cfa3c7a97a5f8a4cb8411e9a52d7dfd7c1",
+      "size": 1059
     },
     "eol/postfix.json": {
       "sha256": "286529b68435f683713e4a4c7f9568e80768e600be2209211d63ec0e542bd745",
@@ -1495,8 +1495,8 @@
       "size": 2428
     },
     "eol/quarkus-framework.json": {
-      "sha256": "1b5c9385f4b0c029be79a6e0ea5db3a7671e0bf6f666e1d6ac5a81a5503b0c56",
-      "size": 7051
+      "sha256": "54c8f864a2d2d6d55ffeeba94dcf07622cb39d8e9c3c7acd049f071be9eb8d10",
+      "size": 7167
     },
     "eol/quasar.json": {
       "sha256": "b904f5571ff8d7224669cba1adc127b83c3b43b6d8a802c0485e29de7c71fecd",
@@ -1555,8 +1555,8 @@
       "size": 842
     },
     "eol/renovate.json": {
-      "sha256": "327e66f7a861d3141706a5ae3bb1660c54cf32fa670e79f1109c1fe958d23f0c",
-      "size": 421
+      "sha256": "6dee370721fb1a1195461d15859c03b69b9d3721b858242572a4fcae47ed1d86",
+      "size": 506
     },
     "eol/rhel.json": {
       "sha256": "e767ac97397c3d030f66be78b722820cc41994ffc8e673e7382a128fdc870945",
@@ -1691,16 +1691,16 @@
       "size": 2217
     },
     "eol/spring-cloud.json": {
-      "sha256": "59772b47560b341449a1a956bb71ee4f0afa87c6cc2d50250638c3ab4a4d1ac2",
-      "size": 885
+      "sha256": "ad58d071ae6508e15f11902d359c919f1f9af476f2d7e5ccce2bc3b67d995d56",
+      "size": 1011
     },
     "eol/spring-framework.json": {
       "sha256": "1f646dad52e255a36f60c31a4524c951aceab8910ff557db40dadaaafeadd4b8",
       "size": 1335
     },
     "eol/spring-security.json": {
-      "sha256": "b7e1717886ada412798a9323bec0dcf41671ac77e969c9ac82dec8ddc8d05643",
-      "size": 2217
+      "sha256": "34e594df9b77daa4a331ff7b6a510291427dbce60053ee3c5af321567ceac3ae",
+      "size": 2340
     },
     "eol/sqlite.json": {
       "sha256": "5438bdf9174aeef214cc66d22fa4904c20a750c304bc59b40d4a8f8c6573d9b5",
@@ -1743,8 +1743,8 @@
       "size": 1273
     },
     "eol/symfony.json": {
-      "sha256": "47f62f045e8e89f588b09309e6dc8e7884d9015d6cc31af2f057201943736220",
-      "size": 3453
+      "sha256": "eac80d3af4ef2632255a8b99039cb267ded311206274d4f007fdf556fe1cfc99",
+      "size": 3568
     },
     "eol/tails.json": {
       "sha256": "64b0dcf48350284b60fc5d96b9e1864178ef1b6c743b453d5ee27dfb0870cde1",
@@ -1787,8 +1787,8 @@
       "size": 844
     },
     "eol/traefik.json": {
-      "sha256": "784df19a5ea461565d0f7042b7d6be664d3ff94ef395cbd31ee989161044e41c",
-      "size": 2513
+      "sha256": "ffb41b6d70552945fb74900d297655a6c301a3994bd8993b706fd9f319a07b72",
+      "size": 2520
     },
     "eol/truenas.json": {
       "sha256": "3cf81294472ae057fd826590a29e86edfc68a4af952e0ee9189af890fb210daa",
@@ -1825,6 +1825,10 @@
     "eol/valkey.json": {
       "sha256": "a4b8e6816b1151f8bc381c0858f4d85bc5f9dfe0c93d61bc2e0261cb1af032cb",
       "size": 693
+    },
+    "eol/varnish.json": {
+      "sha256": "ba5d4d20b2518a81bdbe6935bf40f4cb295fbd17a78885dd1736bc717aba1403",
+      "size": 347
     },
     "eol/vcenter.json": {
       "sha256": "54be0bed69c622f19e1a18511f5a3020e7f972f3c260e754177fb8a7209ae172",
@@ -1867,7 +1871,7 @@
       "size": 1023
     },
     "eol/vmware-cloud-foundation.json": {
-      "sha256": "a5d252c994476520ba8a4bd84ed9048a43c3f1920b78201f949b2ed0d443dd47",
+      "sha256": "ba891b3ca249a3e4eb8a126f5e32632864ab2393e3f35f6c814a54a13d01ac08",
       "size": 1381
     },
     "eol/vmware-harbor-registry.json": {
@@ -1947,8 +1951,8 @@
       "size": 1379
     },
     "eol/youtrack.json": {
-      "sha256": "3743c1edf657db6566a105aa2620ed7b1fbd3e3e5ef737aae0ce94824362b556",
-      "size": 2118
+      "sha256": "f168eeea8bcdcba17e246fe46987bdad57fcb5fe31b9f365175bbb44694faf4b",
+      "size": 2207
     },
     "eol/zabbix.json": {
       "sha256": "c255597849b954035fb824d3a7d24fa5a0f598acbe40399f9fa862b54dab9007",
@@ -1971,8 +1975,8 @@
       "size": 262259
     },
     "products.json": {
-      "sha256": "02c37b9dd89e91c2c7b8adab1b29dda8036e86288e2a8f8a33d11a2f3dba9ec2",
-      "size": 82307
+      "sha256": "597f5bc048760fffaaba537580df7e2b39b4ab7e42ab461444b49e730f99a10f",
+      "size": 82484
     },
     "profiles.json": {
       "sha256": "de569a287932f84b3e060361d1e91bc9177b6c8b42ec0c0eff887c9a0171863d",
@@ -1982,6 +1986,6 @@
   "kev_catalog_version": "2026.10.30",
   "kev_date": "2026-10-30",
   "min_tool_version": "0.7.0",
-  "release_id": "main-eol-2026-11-25",
-  "upstream_commit": "eda9a80a585f657ae432767e256939f9c0b36166"
+  "release_id": "main-eol-2026-11-30",
+  "upstream_commit": "601e296789afdd2110b87cdcc32ae86acd9d41a6"
 }
