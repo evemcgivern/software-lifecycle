@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New demo: a made-up register of 1,000 applications and a separate read-only MCP
+  server, `swlc_register_mcp.py`. See `docs/register.md`. The command-line
+  tool and `swlc_mcp.py` do not change.
+
 ## 0.9.0 - 2026-11-26
 
 ### When you upgrade

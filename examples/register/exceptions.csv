@@ -1,0 +1,3 @@
+data_label,reference,version_id,compensating_controls,risk_owner,approver,requested_by,expires_on
+made-up,EXC-0001,VER-07,Isolated network segment; no internet access,Infrastructure lead,Security lead,Asset owner,2027-03-31
+made-up,EXC-0002,VER-08,Offline copies only; restore tested quarterly,Records lead,Security lead,Asset owner,2026-09-30

@@ -1,0 +1,12 @@
+data_label,version_id,product,version,publisher,support_ends,eol_date
+made-up,VER-01,Tidewater Suite,4.2,Example Corp,2024-06-30,2026-03-31
+made-up,VER-02,Tidewater Suite,6.0,Example Corp,2028-06-30,2029-06-30
+made-up,VER-03,Example SQL,14,Sample Systems Inc,2024-11-30,2025-11-30
+made-up,VER-04,Example SQL,16,Sample Systems Inc,2028-11-30,2031-11-30
+made-up,VER-05,Brightline Editor,7.0,Fictional Software Ltd,2025-12-31,2028-12-31
+made-up,VER-06,Brightline Editor,8.0,Fictional Software Ltd,2028-12-31,2030-12-31
+made-up,VER-07,Northwind Gateway,4.1,Northwind Software,2025-06-30,2026-06-30
+made-up,VER-08,Redwood Backup,1.0,Sample Systems Inc,2025-01-31,2026-01-31
+made-up,VER-09,Lantern Viewer,11.4,Example Corp,2026-12-31,2027-03-31
+made-up,VER-10,Copperfield Notes,2.3,Placeholder Labs,2028-03-31,2029-03-31
+made-up,VER-11,Quillbase Database,12.0,Placeholder Labs,2025-10-24,2026-10-24

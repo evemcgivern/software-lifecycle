@@ -65,7 +65,7 @@ def public_files() -> list:
     out += [p for p in sorted((ROOT / "examples").rglob("*"))
             if p.is_file() and p.suffix in TEXT_SUFFIXES]
     out += sorted((ROOT / "swlc").glob("*.py"))
-    out += [ROOT / "swlc_mcp.py"]
+    out += [ROOT / "swlc_mcp.py", ROOT / "swlc_register_mcp.py"]
     out += [p for p in sorted((ROOT / "mcpb").iterdir()) if p.is_file()]
     out += sorted((ROOT / "tools").glob("*.py"))
     return out
