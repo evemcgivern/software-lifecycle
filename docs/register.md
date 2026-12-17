@@ -1,6 +1,7 @@
 # Demo application register
 
-A small register that an AI agent can query over MCP. It holds 1,000 applications. **All of its data is
+A small register that an AI agent can query over MCP. It is meant for small
+and medium businesses, not large enterprises. It holds 1,000 applications. **All of its data is
 made up.** No row describes a real organisation, application or person.
 
 It is separate from [the counts server](mcp-setup.md). That one is for real

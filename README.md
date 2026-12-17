@@ -177,7 +177,8 @@ that file, so tell it not to. See "Privacy and security" below.
 
 A second, separate MCP server, `swlc_register_mcp.py`, answers questions about
 a made-up register of 1,000 applications: which run past end of life, which have no
-owner and which are due for review. See [docs/register.md](docs/register.md)
+owner and which are due for review. It is meant for small and medium
+businesses, not large enterprises. See [docs/register.md](docs/register.md)
 and its [entity relationship diagram](docs/erd/register.png).
 
 Demonstrated: a six-table data model, four read-only tools with output
