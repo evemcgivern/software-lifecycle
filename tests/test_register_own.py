@@ -399,13 +399,65 @@ class ArgumentTests(OwnCase):
         self.assertIs(result["isError"], True)
 
 
+EXTENDED = [
+    "version_id,product,version,publisher,support_ends,eol_date,"
+    "extended_support_ends",
+    "VER-1,SECRET db,SECRET9,SECRET vendor,2025-01-01,2027-03-01,2028-06-30",
+    "VER-2,SECRET os,SECRET2,SECRET vendor,,,2029-01-31",
+    "VER-3,SECRET app,SECRET3,SECRET vendor,2026-01-01,,"]
+
+
+class ExtendedSupportTests(OwnCase):
+    def versions(self, names=False):
+        app = self.answer("get_application", {"app_id": "APP-1"},
+                          names)["application"]
+        return {v["version_id"]: v for v in app["versions"]}
+
+    def test_a_register_without_the_column_returns_none(self):
+        for v in self.versions().values():
+            self.assertIsNone(v["extended_support_ends"])
+
+    def test_the_date_comes_back_and_the_status_is_unchanged(self):
+        register(self.folder, software_versions=EXTENDED)
+        versions = self.versions()
+        self.assertEqual(versions["VER-1"]["extended_support_ends"],
+                         "2028-06-30")
+        self.assertEqual(versions["VER-1"]["status"], "past_eol")
+        # No eol_date, so still unknown. An extended date is not a status.
+        self.assertEqual(versions["VER-2"]["extended_support_ends"],
+                         "2029-01-31")
+        self.assertEqual(versions["VER-2"]["status"], "unknown")
+
+    def test_it_is_a_date_so_it_comes_back_with_names_off(self):
+        register(self.folder, software_versions=EXTENDED)
+        self.assertEqual(
+            self.versions(names=False)["VER-2"]["extended_support_ends"],
+            "2029-01-31")
+
+    def test_a_bad_date_is_a_problem_without_its_text(self):
+        rows = EXTENDED[:2] + ["VER-2,a,b,c,,,SECRET soon"]
+        register(self.folder, software_versions=rows)
+        ok, lines = server.check_register(self.folder)
+        self.assertFalse(ok)
+        text = "\n".join(lines)
+        self.assertIn("extended_support_ends is not a date", text)
+        self.assertNotIn("SECRET", text)
+
+    def test_check_counts_versions_with_the_date(self):
+        register(self.folder, software_versions=EXTENDED)
+        ok, lines = server.check_register(self.folder)
+        self.assertTrue(ok)
+        self.assertIn("software versions with an extended support date: 2",
+                      lines)
+
+
 class TemplateTests(OwnCase):
     def test_templates_have_the_columns_and_no_rows(self):
         self.assertEqual(sorted(p.stem for p in TEMPLATES.glob("*.csv")),
                          sorted(FILES))
         for name, lines in FILES.items():
             # A template also lists the optional columns.
-            header = (VERSIONS_WITH_NOTICE[0] if name == "software_versions"
+            header = (TEMPLATE_VERSIONS if name == "software_versions"
                       else lines[0])
             self.assertEqual(
                 (TEMPLATES / (name + ".csv")).read_text(encoding="utf-8"),
@@ -425,6 +477,8 @@ if __name__ == "__main__":
     unittest.main()
 
 
+TEMPLATE_VERSIONS = ("version_id,product,version,publisher,support_ends,"
+                     "eol_date,extended_support_ends,vendor_notice")
 NOTICE = "https://vendor.example/notice"
 VERSIONS_WITH_NOTICE = [
     "version_id,product,version,publisher,support_ends,eol_date,"

@@ -75,7 +75,7 @@ COLUMNS = {
                 "reviewer_role"),
 }
 # Columns a file may leave out. A missing one reads as blank.
-OPTIONAL = {"software_versions": ("vendor_notice",)}
+OPTIONAL = {"software_versions": ("extended_support_ends", "vendor_notice")}
 # IDs have a fixed shape, so an ID cannot carry a name out of the files.
 ID_PREFIXES = {"owner_id": "OWN", "app_id": "APP", "version_id": "VER",
                "reference": "EXC", "review_id": "REV"}
@@ -92,7 +92,8 @@ NAMES = ("team_name", "app_name", "product", "version", "publisher",
          "reviewer_role")
 REQUIRED = ("team_name", "app_name", "product", "expires_on",
             "completed_on", "quarter")
-DATES = ("support_ends", "eol_date", "expires_on", "completed_on")
+DATES = ("support_ends", "eol_date", "extended_support_ends", "expires_on",
+         "completed_on")
 
 
 class Config(NamedTuple):
@@ -275,6 +276,10 @@ def check_register(folder: Path) -> tuple:
     noticed = sum(bool(r["vendor_notice"])
                   for r in tables["software_versions"])
     lines.append("software versions with a vendor notice: %d" % noticed)
+    extended = sum(bool(r["extended_support_ends"])
+                   for r in tables["software_versions"])
+    lines.append("software versions with an extended support date: %d"
+                 % extended)
     return True, lines
 
 
@@ -293,6 +298,8 @@ def _version(row: dict, exceptions: list, config: Config,
         "eol_date": eol.isoformat() if eol else None,
         "status": _state(eol, support, day, add_months(day, 12))
         if eol else "unknown",
+        # A date the person holds. It never changes the status.
+        "extended_support_ends": row["extended_support_ends"] or None,
         "vendor_says_unsupported": bool(row["vendor_notice"]),
         # A web address is free text, so it follows the names setting.
         "vendor_notice_url": (row["vendor_notice"] or None)
@@ -435,6 +442,7 @@ _EXCEPTION = _obj(reference=_TEXT, expires_on=_DAY,
 _VERSION = _obj(version_id=_TEXT, product=_MAYBE, version=_MAYBE,
                 publisher=_MAYBE, support_ends=_MAYBE_DAY,
                 eol_date=_MAYBE_DAY, status=_STATUS,
+                extended_support_ends=_MAYBE_DAY,
                 vendor_says_unsupported={"type": "boolean"},
                 vendor_notice_url=_MAYBE,
                 exceptions=_array(_EXCEPTION))

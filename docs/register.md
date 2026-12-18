@@ -108,6 +108,10 @@ The first line of each template lists the columns.
 | `exceptions` | `EXC-1` | `expires_on` is required. |
 | `reviews` | `REV-1` | `quarter` looks like `2027-Q1`. |
 
+- `extended_support_ends` is optional. It is the date a paid or later support
+  period ends, if you hold one. It comes back in every answer. It never changes
+  the status, because the register cannot check that the support was bought.
+  A file without this column still works.
 - `vendor_notice` is optional. Put the web address (`https://...`) of the
   vendor's notice that a version is unsupported. Use it when the vendor gives
   no date. The version keeps the status `unknown`. It shows in
