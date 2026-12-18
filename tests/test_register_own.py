@@ -160,6 +160,15 @@ class RealDataTests(OwnCase):
         self.assertEqual(
             self.answer("applications_due_for_review")["count"], 3)
 
+    def test_applications_are_listed_in_number_order(self):
+        register(self.folder, applications=[
+            FILES["applications"][0], "APP-11,x,", "APP-2,y,",
+            "APP-1,z,"], application_software=FILES[
+                "application_software"][:1], reviews=FILES["reviews"][:1])
+        out = self.answer("applications_without_owner")
+        self.assertEqual([a["app_id"] for a in out["applications"]],
+                         ["APP-1", "APP-2", "APP-11"])
+
     def test_a_spreadsheet_byte_order_mark_is_read(self):
         register(self.folder, encoding="utf-8-sig")
         self.assertEqual(self.answer("applications_past_eol")["count"], 1)

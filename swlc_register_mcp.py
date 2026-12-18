@@ -315,7 +315,8 @@ def applications(tables: dict, config: Config = DEMO,
                 "reviewer_role": r["reviewer_role"] if config.names
                 else None})
     out = []
-    for row in sorted(tables["applications"], key=lambda r: r["app_id"]):
+    for row in sorted(tables["applications"],
+                      key=lambda r: int(r["app_id"].split("-")[1])):
         app_id, owner_id = row["app_id"], row["owner_id"] or None
         out.append({
             "app_id": app_id,
