@@ -45,6 +45,10 @@ VERSIONS = [
     "VER-7,%s,15,%s,2024-12-31,2026-12-31,," % (SQL, PUB),
     # a list of versions in one cell: never guessed
     "VER-8,%s,\"15, 16\",%s,,,," % (SQL, PUB),
+    # a release cycle that does not exist
+    "VER-9,%s,99,%s,,,," % (SQL, PUB),
+    # a typed date, but the catalog says none announced
+    "VER-10,%s,16,%s,,2025-06-30,," % (SQL, PUB),
 ]
 
 
@@ -146,7 +150,29 @@ class ProposalTests(ProposeCase):
     def test_list_of_versions_is_never_guessed(self):
         result = self.build()
         self.assertEqual(self.rows(result, "VER-8"), [])
-        self.assertEqual(len(self.review(result, "VER-8")), 1)
+        self.assertEqual(
+            [r["reason_code"] for r in self.review(result, "VER-8")],
+            ["SEVERAL_VERSIONS"])
+
+    def test_missing_cycle_is_listed_with_its_reason(self):
+        result = self.build()
+        self.assertEqual(self.rows(result, "VER-9"), [])
+        self.assertEqual(self.review(result, "VER-9")[0]["reason_code"],
+                         "NO_CYCLE")
+
+    def test_typed_date_against_no_catalog_date_is_listed(self):
+        result = self.build()
+        self.assertEqual(self.rows(result, "VER-10"), [])
+        self.assertEqual(self.review(result, "VER-10")[0]["reason_code"],
+                         "CATALOG_NO_DATE")
+
+    def test_noted_review_code_beats_a_plain_no_match(self):
+        match = mock.Mock(cycle=None, reason="NO_ALIAS", product=None)
+        with mock.patch.object(propose, "match_noted",
+                               return_value=(match, "shared_support_lines")):
+            result = self.build()
+        self.assertEqual(self.review(result, "VER-1")[0]["reason_code"],
+                         "SHARED_SUPPORT_LINES")
 
     def test_every_proposal_is_a_real_calendar_date(self):
         for row in self.build()["proposals"]:
@@ -163,7 +189,10 @@ class SafetyTests(ProposeCase):
     def test_makes_no_network_call(self):
         with mock.patch.object(socket, "socket",
                                side_effect=AssertionError("network")):
-            self.build()
+            code, _, _ = self.run_main(
+                "--register", str(self.folder), "--data", DATA,
+                "--as-of", "2026-10-24", "--out", str(self.out))
+        self.assertEqual(code, 0)
 
     def test_module_imports_no_network_library(self):
         text = (ROOT / "swlc_register_propose.py").read_text("utf-8")
@@ -226,8 +255,8 @@ class OutputTests(ProposeCase):
         rows = read_csv(self.out / "proposed-changes.csv")
         self.assertEqual(
             list(rows[0]),
-            ["version_id", "product", "version", "field", "current_value",
-             "proposed_value", "matched_product", "matched_cycle",
+            ["version_id", "product", "version", "publisher", "field",
+             "current_value", "proposed_value", "matched_product", "matched_cycle",
              "snapshot_date", "match_basis", "proposal_code", "decision",
              "source", "note"])
         review = read_csv(self.out / "review-list.csv")

@@ -98,17 +98,20 @@ The output folder must be outside the register. The command refuses to
 replace an earlier proposal.
 
 - `proposed-changes.csv` has one row for each date, keyed by `version_id`.
-  The columns are `field`, `current_value`, `proposed_value`,
+  The columns are `publisher`, `field`, `current_value`, `proposed_value`,
   `matched_product`, `matched_cycle`, `snapshot_date`, `match_basis`,
   `proposal_code`, `decision` (blank, for you), `source` and `note`.
 - `proposal_code` is `new` when the register has no date. It is `differs`
   when you typed another date. The command never applies either one. A
-  `differs` row is a decision for you.
+  `differs` row is a decision for you. A date you typed may come from your
+  contract, so keep it until you check.
 - `review-list.csv` holds versions the command does not guess: no match,
   more than one cycle, a list of versions in one cell, a catalog that says
-  support ended with no date, and any version that has a `vendor_notice`.
+  support ended with no date, a date you typed where the catalog has none, and any version that has a `vendor_notice`.
   It has no dates.
-- `eol` fills `eol_date`. `support` fills `support_ends`. The catalog's
+- The catalog's `eol` fills `eol_date`. It often means the end of security
+  fixes. The catalog's `support` fills `support_ends`. It often means the
+  end of active support. Vendors use their own terms. The catalog's
   extended support date shows in `note` only. It never goes in
   `extended_support_ends`, which is support you hold.
 - Every proposal comes from a community catalog. It is not a vendor

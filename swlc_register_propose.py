@@ -36,7 +36,8 @@ NOTICE = ("Proposed from endoflife.date, a community catalog, snapshot "
           "before you apply it.")
 
 PROPOSAL_COLUMNS = (
-    "version_id", "product", "version", "field", "current_value",
+    "version_id", "product", "version", "publisher", "field",
+    "current_value",
     "proposed_value", "matched_product", "matched_cycle", "snapshot_date",
     "match_basis", "proposal_code", "decision", "source", "note")
 REVIEW_COLUMNS = ("version_id", "product", "version", "reason_code",
@@ -51,6 +52,13 @@ REASONS = {
     "SEVERAL_VERSIONS": "The version cell lists more than one version.",
     "NO_CYCLE": "The product is known, but no release cycle fits.",
     "NO_VERSION": "The version is missing or cannot be read.",
+    "TITLE_NEEDS_PUBLISHER": "The name fits a catalog title, but the "
+                             "publisher column does not confirm it.",
+    "SHARED_SUPPORT_LINES": "This version may sit on more than one "
+                            "support line, such as an LTS or an edition.",
+    "CATALOG_NO_DATE": "The register holds an end-of-life date, but the "
+                       "catalog gives none. Keep your date until you "
+                       "check it.",
     "ENDED_NO_DATE": "The catalog says support has ended but gives no date.",
     "VENDOR_NOTICE": "The register holds a vendor notice. Compare it with "
                      "the catalog by hand.",
@@ -94,7 +102,8 @@ def _proposals(row: dict, match, snapshot: str) -> list:
                     "only)" % extended)
         found.append({
             "version_id": row["version_id"], "product": row["product"],
-            "version": row["version"], "field": field,
+            "version": row["version"],
+            "publisher": row["publisher"], "field": field,
             "current_value": current, "proposed_value": value,
             "matched_product": match.product,
             "matched_cycle": str(cycle.get("cycle", "")),
@@ -128,15 +137,16 @@ def build(folder: Path, data_dir: str, as_of: date,
             row["product"], row["version"], data.aliases, data.products,
             catalog_index=index, publisher=row["publisher"])
         if match.cycle is None:
-            code = match.reason or "NO_MATCH"
+            # A noted code says what to do next, so it comes first.
+            code = (ambiguity or match.reason or "NO_MATCH").upper()
             review.append(_flag(row, "NO_MATCH" if code == "NO_ALIAS"
                                 else code))
             continue
-        if ambiguity:
-            review.append(_flag(row, ambiguity))
-            continue
-        if match.cycle.get("eol") is True:
+        eol = match.cycle.get("eol")
+        if eol is True:
             review.append(_flag(row, "ENDED_NO_DATE"))
+        elif _day(eol) is None and row["eol_date"]:
+            review.append(_flag(row, "CATALOG_NO_DATE"))
         proposals += _proposals(row, match, snapshot)
     return {"proposals": proposals, "review": review,
             "snapshot": snapshot, "warnings": list(data.warnings)}
