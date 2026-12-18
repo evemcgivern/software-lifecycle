@@ -72,6 +72,14 @@ SOFTWARE_VERSIONS = [
      "2025-10-24", "2026-10-24"),
 ]
 
+# version_id: (date_source, date_checked). Made up. Other versions have none.
+DATE_SOURCES = {
+    "VER-01": ("example.invalid vendor page", "2026-09-15"),
+    "VER-03": ("example.invalid vendor page", "2026-09-15"),
+    "VER-05": ("example contract, section 4", "2026-06-30"),
+    "VER-07": ("", "2026-02-10"),
+}
+
 APPLICATION_SOFTWARE = [
     ("APP-0001", "VER-02"), ("APP-0001", "VER-03"),
     ("APP-0002", "VER-05"), ("APP-0002", "VER-09"),
@@ -170,7 +178,10 @@ TABLES = {
     "owners": (("owner_id", "team_name"), OWNERS),
     "applications": (("app_id", "app_name", "owner_id"), APPLICATIONS),
     "software_versions": (("version_id", "product", "version", "publisher",
-                           "support_ends", "eol_date"), SOFTWARE_VERSIONS),
+                           "support_ends", "eol_date", "date_source",
+                           "date_checked"),
+                          [row + DATE_SOURCES.get(row[0], ("", ""))
+                           for row in SOFTWARE_VERSIONS]),
     "application_software": (("app_id", "version_id"), APPLICATION_SOFTWARE),
     "exceptions": (("reference", "version_id", "compensating_controls",
                     "risk_owner", "approver", "requested_by", "expires_on"),

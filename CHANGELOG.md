@@ -12,6 +12,10 @@
   `applications_vendor_unsupported`, lists those applications.
 - The register also has an optional `extended_support_ends` date column. It is
   returned in every answer and never changes the status.
+- The register also has optional `date_source` and `date_checked` columns,
+  to record where a version's dates came from and when someone last checked
+  them. The source comes back only with `--include-names`. Neither column
+  changes the status. `--check` counts the versions that have a source.
 
 - New command `swlc_register_propose.py`. It reads a register and writes
   proposed `eol_date` and `support_ends` values, and a list of versions it
