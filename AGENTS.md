@@ -50,6 +50,10 @@ No install step. Run from the repo root.
   `examples/generate_register.py`), or the user's own with `--register`.
   Names are returned only with `--include-names`. A caller cannot pass a
   path. Blank files are in `templates/register/`. See `docs/register.md`.
+- `skills/itam-expert/SKILL.md`: the coordinator of plain Markdown skills
+  for any agent. It gives practice advice and the way to the four report
+  skills in `skills/` (end of life, ownership, review, exception). Read it
+  when you explain a report or a register answer.
 - `mcpb/`: the Claude Desktop package sources (`manifest.json`,
   `pyproject.toml`, a short `README.md`). The version comes from
   `VERSION` at build time.
