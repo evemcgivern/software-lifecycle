@@ -181,6 +181,19 @@ owner and which are due for review. It is meant for small and medium
 businesses, not large enterprises. See [docs/register.md](docs/register.md)
 and its [entity relationship diagram](docs/erd/register.png).
 
+What you can ask it, in plain English:
+
+- "Which applications run past end of life?" (`applications_past_eol`)
+- "Which applications have no owner?" (`applications_without_owner`)
+- "Which applications are due for review?" (`applications_due_for_review`)
+- "Tell me about APP-0012: its owner, versions, exceptions and last review." (`get_application`)
+- "Which applications run a version the vendor calls unsupported?" (`applications_vendor_unsupported`)
+
+You get IDs, dates, statuses and counts. Names come back only if you start the
+server with `--include-names`. A version with no date is reported as
+`unknown`, never as supported. The server cannot change your register. Edit the
+CSV files yourself, then ask again.
+
 Demonstrated: a six-table data model, five read-only tools with output
 schemas, tests that record no network call, started process or file write
 while serving, one question answered through Claude Code on macOS, and your

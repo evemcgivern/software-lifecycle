@@ -28,6 +28,14 @@ The inventory is confidential. Follow these rules:
 Full steps, ready-made prompts and privacy notes are in
 [docs/assistant-setup.md](docs/assistant-setup.md).
 
+## If a user asks a question about their software or register
+
+Use the itam-expert skill, `skills/itam-expert/SKILL.md`. It covers
+end of life, end of support, ownership, review and exceptions. It routes you
+to the report skill that fits. Answer from the register tools and the report
+counts. Say "Not found" or "Unverified" instead of guessing. The register
+server cannot change a register, so tell the user to edit the files.
+
 ## Commands
 
 No install step. Run from the repo root.
