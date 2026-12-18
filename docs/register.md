@@ -81,6 +81,46 @@ On Windows use `py` for `python3`.
 Status and review answers then use today's date. The server reads the files
 again on each call, so an edit shows at once.
 
+## Propose end-of-life dates
+
+A separate command, `swlc_register_propose.py`, reads your register and
+writes two new files. It never changes your register and never uses the
+network. It reads the data that ships with this tool, or a data folder you
+name with `--data`. A fresh download is a separate `refresh_data.py` run, and
+only when you ask for it by name.
+
+```bash
+python3 swlc_register_propose.py --register /full/path/to/my-register \
+  --out /full/path/to/proposal
+```
+
+The output folder must be outside the register. The command refuses to
+replace an earlier proposal.
+
+- `proposed-changes.csv` has one row for each date, keyed by `version_id`.
+  The columns are `publisher`, `field`, `current_value`, `proposed_value`,
+  `matched_product`, `matched_cycle`, `snapshot_date`, `match_basis`,
+  `proposal_code`, `decision` (blank, for you), `source` and `note`.
+- `proposal_code` is `new` when the register has no date. It is `differs`
+  when you typed another date. The command never applies either one. A
+  `differs` row is a decision for you. A date you typed may come from your
+  contract, so keep it until you check.
+- `review-list.csv` holds versions the command does not guess: no match,
+  more than one cycle, a list of versions in one cell, a catalog that says
+  support ended with no date, a date you typed where the catalog has none, and any version that has a `vendor_notice`.
+  It has no dates.
+- The catalog's `eol` fills `eol_date`. It often means the end of security
+  fixes. The catalog's `support` fills `support_ends`. It often means the
+  end of active support. Vendors use their own terms. The catalog's
+  extended support date shows in `note` only. It never goes in
+  `extended_support_ends`, which is support you hold.
+- Every proposal comes from a community catalog. It is not a vendor
+  statement. Check the vendor's page before you edit your register.
+
+A proposal for a real register may hold confidential names. Keep it on your
+machine. The made-up demo needs `--data tests/fixtures/data`, because the
+bundled data holds real products and the demo holds made-up ones.
+
 ### What leaves your machine
 
 Whatever a tool returns goes to the AI provider of your client.

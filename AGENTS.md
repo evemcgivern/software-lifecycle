@@ -58,6 +58,9 @@ No install step. Run from the repo root.
   `examples/generate_register.py`), or the user's own with `--register`.
   Names are returned only with `--include-names`. A caller cannot pass a
   path. Blank files are in `templates/register/`. See `docs/register.md`.
+- `swlc_register_propose.py`: reads a register and writes proposed dates
+  and a review list to a new folder. Never changes the register, never
+  uses the network. See `docs/register.md`.
 - `skills/itam-expert/SKILL.md`: the coordinator of plain Markdown skills
   for any agent. It gives practice advice and the way to the four report
   skills in `skills/` (end of life, ownership, review, exception). Read it
