@@ -13,6 +13,11 @@
 - The register also has an optional `extended_support_ends` date column. It is
   returned in every answer and never changes the status.
 
+- New command `swlc_register_propose.py`. It reads a register and writes
+  proposed `eol_date` and `support_ends` values, and a list of versions it
+  will not guess, to a new folder. It never changes the register and makes
+  no network call.
+
 ## 0.9.0 - 2026-11-26
 
 ### When you upgrade
