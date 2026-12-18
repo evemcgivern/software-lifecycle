@@ -66,7 +66,8 @@ class SkillTests(unittest.TestCase):
         text = body()
         columns = {c for cols in register.COLUMNS.values() for c in cols}
         columns |= {c for cols in register.OPTIONAL.values() for c in cols}
-        for column in ("eol_date", "support_ends", "vendor_notice"):
+        for column in ("eol_date", "support_ends", "extended_support_ends",
+                       "vendor_notice"):
             self.assertIn("`%s`" % column, text)
             self.assertIn(column, columns)
         tools = {t["name"] for t in register.TOOLS}
@@ -79,6 +80,9 @@ class SkillTests(unittest.TestCase):
             for tool in re.findall(r"`(applications_\w+|get_application)`",
                                    body(name)):
                 self.assertIn(tool, tools, name)
+
+    def test_the_eol_report_shows_the_extended_support_date(self):
+        self.assertIn("extended_support_ends", body("itam-eol-report"))
 
     def test_vulnerable_only_in_a_never_sentence(self):
         for name in ALL:

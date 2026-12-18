@@ -41,10 +41,15 @@ Vendors use these terms in different ways. Read the vendor's own page. Do not as
 |---|---|---|
 | EOL, end of life | The vendor stops all updates. | `eol_date` in the register. |
 | EOS, end of support | The vendor stops standard support. Updates may continue. | `support_ends` in the register. |
-| EOXS, end of extended support | Paid or later support stops. | No field. See below. |
+| EOXS, end of extended support | Paid or later support stops. | `extended_support_ends` in the register. |
 
-- Extended support is a contract. The person holds the proof. The tool reads the
-  person's own support records, and they never change a state.
+- Extended support is a contract. The person holds the proof. The register holds the
+  date only. It never changes the status, because the register cannot check that the
+  support was bought. The command-line tool reads the person's own support records
+  in the same way.
+- A version past `eol_date` with a later `extended_support_ends` is still a finding.
+  Say that extended support is claimed until that date. Mark the proof
+  **Decision needed:** for the person who holds the contract.
 - A vendor notice with no date goes in `vendor_notice` as a web address. The version
   keeps the status `unknown`. It shows in `applications_vendor_unsupported`.
 - Do not turn a notice into a date. Do not guess a date.

@@ -28,8 +28,10 @@ No tool? Ask the person to run `--check` and give you the counts it prints.
    Show names only if the tool returned them.
 4. **What is not known.** Versions with no date are gaps. They are not safe.
    Say how many.
-5. **Exceptions.** For each row, say if an exception covers it and if it has expired.
-6. **Decisions.** For each row the owner chooses replace, upgrade, retire or accept the
+5. **Extended support.** For each row with `extended_support_ends`, show the date.
+   Say that the register cannot check that the support was bought.
+6. **Exceptions.** For each row, say if an exception covers it and if it has expired.
+7. **Decisions.** For each row the owner chooses replace, upgrade, retire or accept the
    risk. Mark each **Decision needed:**.
 
 ## Limits
