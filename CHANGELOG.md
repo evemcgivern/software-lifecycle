@@ -7,6 +7,9 @@
   six CSV files, and then returns only IDs unless you add
   `--include-names`. See `docs/register.md`. The command-line
   tool and `swlc_mcp.py` do not change.
+- The register has an optional `vendor_notice` column for a version that
+  its vendor calls unsupported with no date. A new tool,
+  `applications_vendor_unsupported`, lists those applications.
 
 ## 0.9.0 - 2026-11-26
 

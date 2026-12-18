@@ -35,7 +35,8 @@ TABLES = {
                 "completed_on", "reviewer_role"],
 }
 TOOLS = ["applications_past_eol", "applications_without_owner",
-         "applications_due_for_review", "get_application"]
+         "applications_due_for_review", "get_application",
+         "applications_vendor_unsupported"]
 
 
 def table(name: str) -> list:
@@ -321,7 +322,7 @@ class ProtocolTests(unittest.TestCase):
         self.assertIn("made-up", hello["instructions"])
         listed = server.dispatch(
             {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, state)
-        self.assertEqual(len(listed["result"]["tools"]), 4)
+        self.assertEqual(len(listed["result"]["tools"]), 5)
         unknown = server.dispatch(
             {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
              "params": {"name": "delete_everything"}}, state)
@@ -406,7 +407,7 @@ class SafetyTests(unittest.TestCase):
             self.assertEqual(report["seen"], [])
             self.assertEqual(list(copy.rglob("__pycache__")), [])
         replies = [json.loads(x) for x in report["replies"].splitlines()]
-        self.assertEqual(len(replies), 5)
+        self.assertEqual(len(replies), 6)
         for reply in replies[1:]:
             self.assertIs(reply["result"]["isError"], False)
 

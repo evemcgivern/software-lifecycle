@@ -404,9 +404,12 @@ class TemplateTests(OwnCase):
         self.assertEqual(sorted(p.stem for p in TEMPLATES.glob("*.csv")),
                          sorted(FILES))
         for name, lines in FILES.items():
+            # A template also lists the optional columns.
+            header = (VERSIONS_WITH_NOTICE[0] if name == "software_versions"
+                      else lines[0])
             self.assertEqual(
                 (TEMPLATES / (name + ".csv")).read_text(encoding="utf-8"),
-                lines[0] + "\n", name)
+                header + "\n", name)
 
     def test_templates_with_one_application_pass_the_check(self):
         shutil.rmtree(self.folder)
@@ -420,3 +423,79 @@ class TemplateTests(OwnCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+NOTICE = "https://vendor.example/notice"
+VERSIONS_WITH_NOTICE = [
+    "version_id,product,version,publisher,support_ends,eol_date,"
+    "vendor_notice",
+    "VER-1,SECRET db,SECRET9,SECRET vendor,2025-01-01,2027-03-01,",
+    "VER-2,SECRET os,SECRET2,SECRET vendor,,,%s" % NOTICE,
+    "VER-3,SECRET app,SECRET3,SECRET vendor,2026-01-01,,"]
+
+
+class VendorNoticeTests(OwnCase):
+    def with_notice(self, rows=None):
+        register(self.folder, software_versions=rows or VERSIONS_WITH_NOTICE)
+
+    def test_a_register_without_the_column_still_works(self):
+        out = self.answer("applications_vendor_unsupported")
+        self.assertEqual((out["count"], out["applications"]), (0, []))
+
+    def test_an_application_on_a_noticed_version_is_listed(self):
+        self.with_notice()
+        out = self.answer("applications_vendor_unsupported")
+        self.assertEqual(out["count"], 1)
+        row = out["applications"][0]
+        self.assertEqual(row["app_id"], "APP-1")
+        self.assertEqual([v["version_id"] for v in row["versions"]],
+                         ["VER-2"])
+        # No date was given, so the status stays unknown.
+        self.assertEqual(row["versions"][0]["status"], "unknown")
+        self.assertIs(row["versions"][0]["vendor_says_unsupported"], True)
+
+    def test_other_versions_say_false(self):
+        self.with_notice()
+        app = self.answer("get_application",
+                          {"app_id": "APP-1"})["application"]
+        self.assertEqual([v["vendor_says_unsupported"]
+                          for v in app["versions"]], [False, True])
+
+    def test_the_web_address_comes_back_only_with_names_on(self):
+        self.with_notice()
+        for names, expected in ((False, None), (True, NOTICE)):
+            out = self.answer("applications_vendor_unsupported", names=names)
+            self.assertEqual(
+                out["applications"][0]["versions"][0]["vendor_notice_url"],
+                expected)
+
+    def test_nothing_else_leaks_with_names_off(self):
+        self.with_notice()
+        out = self.answer("applications_vendor_unsupported")
+        self.assertNotIn("SECRET", json.dumps(out))
+        self.assertNotIn("vendor.example", json.dumps(out))
+
+    def test_a_bad_value_is_a_problem_without_its_text(self):
+        for bad in ("SECRET notice", "http://vendor.example/x",
+                    "https://vendor.example/a b",
+                    "https://vendor.example/" + "x" * 400):
+            rows = VERSIONS_WITH_NOTICE[:2] + [
+                "VER-2,a,b,c,,,%s" % bad.replace(",", "")]
+            register(self.folder, software_versions=rows)
+            ok, lines = server.check_register(self.folder)
+            self.assertFalse(ok)
+            text = "\n".join(lines)
+            self.assertIn("vendor_notice is not an https:// web address",
+                          text)
+            self.assertNotIn("SECRET", text)
+
+    def test_check_counts_noticed_versions(self):
+        self.with_notice()
+        ok, lines = server.check_register(self.folder)
+        self.assertTrue(ok)
+        self.assertIn("software versions with a vendor notice: 1", lines)
+
+    def test_the_demo_answer_is_empty_and_valid(self):
+        result = server.call_tool("applications_vendor_unsupported", {})
+        self.assertIs(result["isError"], False)
+        self.assertEqual(result["structuredContent"]["count"], 0)

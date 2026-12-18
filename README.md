@@ -181,7 +181,7 @@ owner and which are due for review. It is meant for small and medium
 businesses, not large enterprises. See [docs/register.md](docs/register.md)
 and its [entity relationship diagram](docs/erd/register.png).
 
-Demonstrated: a six-table data model, four read-only tools with output
+Demonstrated: a six-table data model, five read-only tools with output
 schemas, tests that record no network call, started process or file write
 while serving, one question answered through Claude Code on macOS, and your
 own register from six CSV files, with names hidden unless you turn them on.

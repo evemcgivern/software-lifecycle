@@ -74,6 +74,8 @@ COLUMNS = {
     "reviews": ("review_id", "app_id", "quarter", "completed_on",
                 "reviewer_role"),
 }
+# Columns a file may leave out. A missing one reads as blank.
+OPTIONAL = {"software_versions": ("vendor_notice",)}
 # IDs have a fixed shape, so an ID cannot carry a name out of the files.
 ID_PREFIXES = {"owner_id": "OWN", "app_id": "APP", "version_id": "VER",
                "reference": "EXC", "review_id": "REV"}
@@ -133,6 +135,9 @@ def _problem(column: str, value: str) -> str | None:
             date.fromisoformat(value)
         except ValueError:
             return "is not a date in YYYY-MM-DD form"
+    elif column == "vendor_notice":
+        if not re.fullmatch(r"https://[^\s]{1,290}", value):
+            return "is not an https:// web address"
     elif column == "quarter":
         if not re.fullmatch(r"[0-9]{4}-Q[1-4]", value):
             return "is not in the form 2027-Q1"
@@ -158,7 +163,8 @@ def _read_table(folder: Path, name: str, demo: bool,
                 problems: list) -> list:
     """The rows of one file as dictionaries, each with its row number. A
     link is refused, so a file name here cannot lead to a file elsewhere."""
-    file, columns = name + ".csv", COLUMNS[name]
+    file, required = name + ".csv", COLUMNS[name]
+    columns = required + OPTIONAL.get(name, ())
     path = folder / file
     try:
         if folder.is_symlink() or path.is_symlink() or not path.is_file():
@@ -175,7 +181,7 @@ def _read_table(folder: Path, name: str, demo: bool,
     except (UnicodeError, csv.Error):
         problems.append("%s: not readable as UTF-8 CSV" % file)
         return []
-    wanted = (("data_label",) if demo else ()) + columns
+    wanted = (("data_label",) if demo else ()) + required
     missing = [c for c in wanted if c not in header]
     if missing:
         problems += ["%s: missing column %s" % (file, c) for c in missing]
@@ -266,6 +272,9 @@ def check_register(folder: Path) -> tuple:
     lines = ["%s: %d" % (name, len(rows)) for name, rows in tables.items()]
     undated = sum(not r["eol_date"] for r in tables["software_versions"])
     lines.append("software versions with no eol_date: %d" % undated)
+    noticed = sum(bool(r["vendor_notice"])
+                  for r in tables["software_versions"])
+    lines.append("software versions with a vendor notice: %d" % noticed)
     return True, lines
 
 
@@ -284,6 +293,10 @@ def _version(row: dict, exceptions: list, config: Config,
         "eol_date": eol.isoformat() if eol else None,
         "status": _state(eol, support, day, add_months(day, 12))
         if eol else "unknown",
+        "vendor_says_unsupported": bool(row["vendor_notice"]),
+        # A web address is free text, so it follows the names setting.
+        "vendor_notice_url": (row["vendor_notice"] or None)
+        if config.names else None,
         "exceptions": [
             {"reference": e["reference"], "expires_on": e["expires_on"],
              # Active through expires_on, as in the command-line tool.
@@ -360,6 +373,18 @@ def applications_past_eol(apps: list, arguments: dict,
                    versions_without_eol_date=len(undated))
 
 
+def applications_vendor_unsupported(apps: list, arguments: dict,
+                                    day: date) -> dict | None:
+    """Applications on a version the vendor has said is unsupported,
+    whether or not the vendor gave a date."""
+    rows = []
+    for app in apps:
+        noticed = [v for v in app["versions"] if v["vendor_says_unsupported"]]
+        if noticed:
+            rows.append(dict(_head(app), versions=noticed))
+    return _listed(rows, arguments)
+
+
 def applications_without_owner(apps: list, arguments: dict,
                                day: date) -> dict | None:
     return _listed([
@@ -410,6 +435,8 @@ _EXCEPTION = _obj(reference=_TEXT, expires_on=_DAY,
 _VERSION = _obj(version_id=_TEXT, product=_MAYBE, version=_MAYBE,
                 publisher=_MAYBE, support_ends=_MAYBE_DAY,
                 eol_date=_MAYBE_DAY, status=_STATUS,
+                vendor_says_unsupported={"type": "boolean"},
+                vendor_notice_url=_MAYBE,
                 exceptions=_array(_EXCEPTION))
 _REVIEW = _obj(review_id=_TEXT, quarter=_TEXT, completed_on=_DAY,
                reviewer_role=_MAYBE)
@@ -485,6 +512,14 @@ def tools(config: Config = DEMO) -> list:
                  versions=_array(_VERSION), reviews=_array(_REVIEW),
                  **_HEAD)),
              _APP_ID_SCHEMA),
+        tool("applications_vendor_unsupported",
+             "Applications on versions the vendor calls unsupported",
+             "Which applications run a version that its vendor says is no "
+             "longer supported, in a published notice. This needs no date, "
+             "so such a version can still have the status unknown. count is "
+             "the total; further pages with page.",
+             listing(applications=_array(_obj(
+                 versions=_array(_VERSION), **_HEAD)))),
     ]
 
 
@@ -492,7 +527,8 @@ TOOLS = tools()
 
 HANDLERS = {f.__name__: f for f in (
     applications_past_eol, applications_without_owner,
-    applications_due_for_review, get_application)}
+    applications_due_for_review, get_application,
+    applications_vendor_unsupported)}
 _APP_ID = re.compile(r"APP-[0-9]{1,8}")
 
 

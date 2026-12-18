@@ -40,9 +40,10 @@ python3 examples/generate_register.py
 | `applications_without_owner` | `page`, optional | Which have no owner? |
 | `applications_due_for_review` | `page`, optional | Which are due for review? |
 | `get_application` | `app_id` | What is known about one application? |
+| `applications_vendor_unsupported` | `page`, optional | Which run a version the vendor calls unsupported? |
 
 Each tool declares an output schema and returns structured content. The
-three list tools return 25 applications a page, with the total in `count` and
+four list tools return 25 applications a page, with the total in `count` and
 the number of pages in `pages`. The
 server refuses more than 60 calls a minute. On the demo, status and review
 answers use the fixed check date 2026-10-24.
@@ -107,6 +108,12 @@ The first line of each template lists the columns.
 | `exceptions` | `EXC-1` | `expires_on` is required. |
 | `reviews` | `REV-1` | `quarter` looks like `2027-Q1`. |
 
+- `vendor_notice` is optional. Put the web address (`https://...`) of the
+  vendor's notice that a version is unsupported. Use it when the vendor gives
+  no date. The version keeps the status `unknown`. It shows in
+  `applications_vendor_unsupported` and as `vendor_says_unsupported` in every
+  answer. The address itself comes back only with `--include-names`. A file
+  without this column still works.
 - Write dates as `2027-03-01`. Spreadsheets often change them, so run the
   check after each save.
 - A version with no `eol_date` has the status `unknown`, never `supported`.
@@ -196,9 +203,9 @@ tool result.
 
 - A six-table model with a generator that reproduces the files byte for byte
   (`tests/test_register.py`).
-- Four read-only tools whose answers match their declared output schemas
+- Five read-only tools whose answers match their declared output schemas
   (`tests/test_register.py`).
-- While serving all four tools, the server makes no network call, starts no
+- While serving all five tools, the server makes no network call, starts no
   process and writes no file (an audit-hook test in
   `tests/test_register.py`).
 - Your own register from six CSV files: names hidden unless turned on, and a
@@ -209,6 +216,9 @@ tool result.
 ## What is not demonstrated
 
 - Any other client, operating system or model.
+- The vendor notice on the 1,000-application demo. The demo has none, so
+  that tool answers zero there. It is tested only on made-up files in
+  `tests/test_register_own.py`.
 - The MCP 2026-07-28 revision. The server speaks 2025-11-25 and earlier,
   which use an `initialize` handshake. A client that supports only
   2026-07-28 cannot use it ([#136](https://github.com/evemcgivern/software-lifecycle/issues/136)).
