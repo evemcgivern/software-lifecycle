@@ -1,12 +1,17 @@
 # Demo application register
 
-A small register that an AI agent can query over MCP. It is meant for small
-and medium businesses, not large enterprises. It holds 1,000 applications. **All of its data is
-made up.** No row describes a real organisation, application or person.
+A register that an AI agent can query over MCP. It is meant for small and
+medium businesses, not large enterprises.
 
-It is separate from [the counts server](mcp-setup.md). That one is for real
-inventories and returns only counts. This one returns names and rows, so it
-reads only the demo files.
+It runs on two kinds of data:
+
+- **The demo:** 1,000 made-up applications, for testing. No row describes a
+  real organisation, application or person.
+- **[Your own register](#use-your-own-register):** six CSV files that you
+  fill in.
+
+It is separate from [the counts server](mcp-setup.md), which reads inventory
+exports and returns only counts.
 
 ## Data model
 
@@ -39,8 +44,8 @@ python3 examples/generate_register.py
 Each tool declares an output schema and returns structured content. The
 three list tools return 25 applications a page, with the total in `count` and
 the number of pages in `pages`. The
-server refuses more than 60 calls a minute. Status and review answers use the fixed check
-date 2026-10-24.
+server refuses more than 60 calls a minute. On the demo, status and review
+answers use the fixed check date 2026-10-24.
 
 ## Connect a client
 
@@ -52,6 +57,65 @@ Add this to the client's MCP settings, with the full path to your copy:
 ```
 
 On Windows use `py` for `python3`.
+
+## Use your own register
+
+1. Copy the folder `templates/register/` to a place outside this repo.
+2. Fill in the six files. Excel or any spreadsheet can save them as CSV.
+3. Check them. The command lists problems by file, spreadsheet row and
+   column, and never prints what is in a cell:
+
+   ```bash
+   python3 swlc_register_mcp.py --register /full/path/to/my-register --check
+   ```
+
+4. Add the server to your client's MCP settings:
+
+   ```json
+   {"mcpServers": {"register": {"command": "python3",
+     "args": ["/full/path/to/swlc_register_mcp.py",
+              "--register", "/full/path/to/my-register"]}}}
+   ```
+
+Status and review answers then use today's date. The server reads the files
+again on each call, so an edit shows at once.
+
+### What leaves your machine
+
+Whatever a tool returns goes to the AI provider of your client.
+
+- **By default:** IDs, dates, statuses and counts. Names come back empty. You
+  look up an ID in your own files.
+- **With `--include-names`** added to `args`: also application, owner team,
+  software, publisher and reviewer role names.
+- **Never:** compensating controls, risk owner, approver and requester.
+
+IDs are still your data. Each must be a prefix and a number, such as
+`APP-12`, so an ID cannot carry a name. Ask whoever owns the data before you
+connect a real register.
+
+### What goes in the files
+
+The first line of each template lists the columns.
+
+| File | ID form | Notes |
+|---|---|---|
+| `applications` | `APP-1` | `owner_id` may be empty. |
+| `owners` | `OWN-1` | One row for each team. |
+| `software_versions` | `VER-1` | Dates may be empty. |
+| `application_software` | none | Which application runs which version. |
+| `exceptions` | `EXC-1` | `expires_on` is required. |
+| `reviews` | `REV-1` | `quarter` looks like `2027-Q1`. |
+
+- Write dates as `2027-03-01`. Spreadsheets often change them, so run the
+  check after each save.
+- A version with no `eol_date` has the status `unknown`, never `supported`.
+  The past end-of-life answer says how many such versions are in use.
+- Limits: 25 software versions and 100 reviews for one application, 10
+  exceptions for one version, and 10 MB for one file.
+- A review cannot be completed before its quarter starts.
+- One bad row stops all answers until you fix it. A partial answer would
+  count too few.
 
 ## Which applications run past end of life?
 
@@ -122,6 +186,12 @@ The rest of the answer listed the application IDs by product. The four counts
 and the total match a separate count made from the CSV files. The ID lists
 were not checked one by one.
 
+A second run on 2026-12-17 used `--register`, without `--include-names`, on a
+copy of the made-up files. Asked which applications have no owner and what the
+first two run, the client made five calls and answered with IDs. None of the
+application, team, software or publisher names in those files appeared in any
+tool result.
+
 ## What is demonstrated
 
 - A six-table model with a generator that reproduces the files byte for byte
@@ -131,19 +201,23 @@ were not checked one by one.
 - While serving all four tools, the server makes no network call, starts no
   process and writes no file (an audit-hook test in
   `tests/test_register.py`).
-- One question answered through one real client, once.
+- Your own register from six CSV files: names hidden unless turned on, and a
+  check that reports problems without cell contents
+  (`tests/test_register_own.py`).
+- Two questions answered through one real client, one time each.
 
 ## What is not demonstrated
 
-- Any other client, operating system or model. The run above was not repeated.
+- Any other client, operating system or model.
 - The MCP 2026-07-28 revision. The server speaks 2025-11-25 and earlier,
   which use an `initialize` handshake. A client that supports only
   2026-07-28 cannot use it ([#136](https://github.com/evemcgivern/software-lifecycle/issues/136)).
 - A log of tool calls ([#137](https://github.com/evemcgivern/software-lifecycle/issues/137)).
-- A time limit on a call. A call reads six small local files.
+- A time limit on a call. A call reads six local files of up to 10 MB each.
 - A database, sign-in, roles or more than one user.
-- Real data, or speed at any size. The 1,000 applications use only 11
-  software versions.
+- A run on a real organisation's register. Your own register is tested only
+  with made-up files.
+- Speed at any size. The 1,000 applications use only 11 software versions.
 - Protection from someone who can edit the repo. The made-up label is a
   guard against mistakes, not access control.
 - A sandbox. The server is limited by its own code, not by the operating

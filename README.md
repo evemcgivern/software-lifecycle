@@ -176,17 +176,19 @@ that file, so tell it not to. See "Privacy and security" below.
 ## Demo application register
 
 A second, separate MCP server, `swlc_register_mcp.py`, answers questions about
-a made-up register of 1,000 applications: which run past end of life, which have no
+a register of applications (yours, or 1,000 made-up ones): which run past end of life, which have no
 owner and which are due for review. It is meant for small and medium
 businesses, not large enterprises. See [docs/register.md](docs/register.md)
 and its [entity relationship diagram](docs/erd/register.png).
 
 Demonstrated: a six-table data model, four read-only tools with output
 schemas, tests that record no network call, started process or file write
-while serving, and one question answered through Claude Code on macOS.
+while serving, one question answered through Claude Code on macOS, and your
+own register from six CSV files, with names hidden unless you turn them on.
 
 Not demonstrated: other clients or systems, a database, sign-in or roles,
-real data, speed, a sandbox or an independent security assessment.
+a real organisation's register, speed, a sandbox or an independent security
+assessment.
 
 ## Install
 

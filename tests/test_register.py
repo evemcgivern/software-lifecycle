@@ -370,7 +370,9 @@ sys.addaudithook(hook)
 server = runpy.run_path(os.path.join(sys.argv[1], "swlc_register_mcp.py"),
                         run_name="audited")
 out = io.BytesIO()
-server["serve"](io.BytesIO(sys.stdin.buffer.read()), out)
+config = (server["parse_args"](["--register", sys.argv[2]])[0]
+          if len(sys.argv) > 2 else server["DEMO"])
+server["serve"](io.BytesIO(sys.stdin.buffer.read()), out, config)
 sys.stdout.write(json.dumps({"seen": seen,
                              "replies": out.getvalue().decode()}))
 """
@@ -407,6 +409,26 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(len(replies), 5)
         for reply in replies[1:]:
             self.assertIs(reply["result"]["isError"], False)
+
+    def test_the_same_holds_for_your_own_register(self):
+        messages = [{"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                     "params": {}},
+                    {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                     "params": {"name": "applications_past_eol"}}]
+        stdin = "".join(json.dumps(m) + "\n" for m in messages)
+        with tempfile.TemporaryDirectory() as tmp:
+            mine = Path(tmp).resolve() / "mine"
+            shutil.copytree(ROOT / "templates" / "register", mine)
+            with open(mine / "applications.csv", "a",
+                      encoding="utf-8") as fh:
+                fh.write("APP-1,First,\n")
+            run = subprocess.run(
+                [sys.executable, "-B", "-c", AUDITED, str(ROOT), str(mine)],
+                input=stdin, capture_output=True, text=True, check=True)
+        report = json.loads(run.stdout)
+        self.assertEqual(report["seen"], [])
+        reply = json.loads(report["replies"].splitlines()[1])
+        self.assertIs(reply["result"]["isError"], False, reply)
 
     def test_server_imports_no_network_or_process_library(self):
         tree = ast.parse((ROOT / "swlc_register_mcp.py")

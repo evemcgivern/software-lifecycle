@@ -1,7 +1,8 @@
 # Processes of the demo application register
 
 These three diagrams show what the code does. They do not describe any
-organisation's process. The data is made up.
+organisation's process. On your own register, names are hidden unless you
+turn them on, and the check date is today.
 
 ## Contents
 
