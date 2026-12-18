@@ -158,6 +158,13 @@ The first line of each template lists the columns.
   `applications_vendor_unsupported` and as `vendor_says_unsupported` in every
   answer. The address itself comes back only with `--include-names`. A file
   without this column still works.
+- `date_source` is optional. Write where the dates came from, in up to 200
+  characters. A web address, a contract name or a note all work. It may name an
+  internal document, so it comes back only with `--include-names`.
+- `date_checked` is optional. It is the day someone last checked the dates, as a
+  date. It comes back in every answer, and is empty when you leave it blank.
+  Neither column changes a status. `--check` prints how many versions have a
+  source. A file without these columns still works.
 - Write dates as `2027-03-01`. Spreadsheets often change them, so run the
   check after each save.
 - A version with no `eol_date` has the status `unknown`, never `supported`.

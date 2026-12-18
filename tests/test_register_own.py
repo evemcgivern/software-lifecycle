@@ -451,6 +451,93 @@ class ExtendedSupportTests(OwnCase):
                       lines)
 
 
+SOURCED = [
+    "version_id,product,version,publisher,support_ends,eol_date,"
+    "date_source,date_checked",
+    "VER-1,SECRET db,SECRET9,SECRET vendor,2025-01-01,2027-03-01,"
+    "SECRET contract 7,2026-11-02",
+    "VER-2,SECRET os,SECRET2,SECRET vendor,,,,2026-10-01",
+    "VER-3,SECRET app,SECRET3,SECRET vendor,2026-01-01,,,"]
+
+
+class DateSourceTests(OwnCase):
+    def versions(self, names=False):
+        app = self.answer("get_application", {"app_id": "APP-1"},
+                          names)["application"]
+        return {v["version_id"]: v for v in app["versions"]}
+
+    def test_a_register_without_the_columns_returns_none(self):
+        for v in self.versions().values():
+            self.assertIsNone(v["date_source"])
+            self.assertIsNone(v["date_checked"])
+
+    def test_the_day_comes_back_with_names_off(self):
+        register(self.folder, software_versions=SOURCED)
+        versions = self.versions()
+        self.assertEqual(versions["VER-1"]["date_checked"], "2026-11-02")
+        self.assertEqual(versions["VER-2"]["date_checked"], "2026-10-01")
+
+    def test_the_source_comes_back_only_with_names_on(self):
+        register(self.folder, software_versions=SOURCED)
+        self.assertIsNone(self.versions(names=False)["VER-1"]["date_source"])
+        self.assertEqual(self.versions(names=True)["VER-1"]["date_source"],
+                         "SECRET contract 7")
+        # A blank source is None, even with names on.
+        self.assertIsNone(self.versions(names=True)["VER-2"]["date_source"])
+
+    def test_nothing_leaks_with_names_off(self):
+        register(self.folder, software_versions=SOURCED)
+        self.assertNotIn("SECRET", json.dumps(self.every_answer()))
+
+    def test_neither_column_changes_a_status(self):
+        before = {k: v["status"] for k, v in self.versions().items()}
+        register(self.folder, software_versions=SOURCED)
+        after = {k: v["status"] for k, v in self.versions().items()}
+        self.assertEqual(before, after)
+        # A checked day with no eol_date is still unknown.
+        self.assertEqual(after["VER-2"], "unknown")
+
+    def test_a_bad_day_is_a_problem_without_its_text(self):
+        for bad in ("SECRET soon", "2026-13-01", "11/02/2026"):
+            rows = SOURCED[:2] + ["VER-2,a,b,c,,,,%s" % bad, SOURCED[3]]
+            register(self.folder, software_versions=rows)
+            ok, lines = server.check_register(self.folder)
+            self.assertFalse(ok)
+            text = "\n".join(lines)
+            self.assertIn("date_checked is not a date", text)
+            self.assertNotIn("SECRET", text)
+
+    def test_a_source_over_200_characters_is_a_problem(self):
+        rows = SOURCED[:2] + ["VER-2,a,b,c,,,%s," % ("x" * 201), SOURCED[3]]
+        register(self.folder, software_versions=rows)
+        ok, lines = server.check_register(self.folder)
+        self.assertFalse(ok)
+        self.assertIn("date_source is longer than 200 characters",
+                      "\n".join(lines))
+
+    def test_a_source_of_exactly_200_characters_passes(self):
+        rows = SOURCED[:2] + ["VER-2,a,b,c,,,%s," % ("x" * 200), SOURCED[3]]
+        register(self.folder, software_versions=rows)
+        self.assertTrue(server.check_register(self.folder)[0])
+
+    def test_a_source_with_a_control_character_is_a_problem(self):
+        rows = SOURCED[:2] + ['VER-2,a,b,c,,,"line\nbreak",', SOURCED[3]]
+        register(self.folder, software_versions=rows)
+        ok, lines = server.check_register(self.folder)
+        self.assertFalse(ok)
+        self.assertIn("date_source has a line break", "\n".join(lines))
+
+    def test_check_counts_versions_with_a_source(self):
+        register(self.folder, software_versions=SOURCED)
+        ok, lines = server.check_register(self.folder)
+        self.assertTrue(ok)
+        self.assertIn("software versions with a date source: 1", lines)
+
+    def test_check_counts_zero_without_the_column(self):
+        ok, lines = server.check_register(self.folder)
+        self.assertIn("software versions with a date source: 0", lines)
+
+
 class TemplateTests(OwnCase):
     def test_templates_have_the_columns_and_no_rows(self):
         self.assertEqual(sorted(p.stem for p in TEMPLATES.glob("*.csv")),
@@ -478,7 +565,8 @@ if __name__ == "__main__":
 
 
 TEMPLATE_VERSIONS = ("version_id,product,version,publisher,support_ends,"
-                     "eol_date,extended_support_ends,vendor_notice")
+                     "eol_date,extended_support_ends,vendor_notice,"
+                     "date_source,date_checked")
 NOTICE = "https://vendor.example/notice"
 VERSIONS_WITH_NOTICE = [
     "version_id,product,version,publisher,support_ends,eol_date,"

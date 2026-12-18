@@ -75,7 +75,9 @@ COLUMNS = {
                 "reviewer_role"),
 }
 # Columns a file may leave out. A missing one reads as blank.
-OPTIONAL = {"software_versions": ("extended_support_ends", "vendor_notice")}
+OPTIONAL = {"software_versions": ("extended_support_ends", "vendor_notice",
+                                  "date_source", "date_checked")}
+MAX_SOURCE_CHARS = 200
 # IDs have a fixed shape, so an ID cannot carry a name out of the files.
 ID_PREFIXES = {"owner_id": "OWN", "app_id": "APP", "version_id": "VER",
                "reference": "EXC", "review_id": "REV"}
@@ -93,7 +95,7 @@ NAMES = ("team_name", "app_name", "product", "version", "publisher",
 REQUIRED = ("team_name", "app_name", "product", "expires_on",
             "completed_on", "quarter")
 DATES = ("support_ends", "eol_date", "extended_support_ends", "expires_on",
-         "completed_on")
+         "completed_on", "date_checked")
 
 
 class Config(NamedTuple):
@@ -139,6 +141,11 @@ def _problem(column: str, value: str) -> str | None:
     elif column == "vendor_notice":
         if not re.fullmatch(r"https://[^\s]{1,290}", value):
             return "is not an https:// web address"
+    elif column == "date_source":
+        if len(value) > MAX_SOURCE_CHARS:
+            return "is longer than %d characters" % MAX_SOURCE_CHARS
+        if any(unicodedata.category(c).startswith("C") for c in value):
+            return "has a line break or control character"
     elif column == "quarter":
         if not re.fullmatch(r"[0-9]{4}-Q[1-4]", value):
             return "is not in the form 2027-Q1"
@@ -276,6 +283,9 @@ def check_register(folder: Path) -> tuple:
     noticed = sum(bool(r["vendor_notice"])
                   for r in tables["software_versions"])
     lines.append("software versions with a vendor notice: %d" % noticed)
+    sourced = sum(bool(r["date_source"])
+                  for r in tables["software_versions"])
+    lines.append("software versions with a date source: %d" % sourced)
     extended = sum(bool(r["extended_support_ends"])
                    for r in tables["software_versions"])
     lines.append("software versions with an extended support date: %d"
@@ -304,6 +314,10 @@ def _version(row: dict, exceptions: list, config: Config,
         # A web address is free text, so it follows the names setting.
         "vendor_notice_url": (row["vendor_notice"] or None)
         if config.names else None,
+        # A source may name an internal document, so it follows the names
+        # setting. The day is a date, so it is always returned.
+        "date_source": (row["date_source"] or None) if config.names else None,
+        "date_checked": row["date_checked"] or None,
         "exceptions": [
             {"reference": e["reference"], "expires_on": e["expires_on"],
              # Active through expires_on, as in the command-line tool.
@@ -444,7 +458,8 @@ _VERSION = _obj(version_id=_TEXT, product=_MAYBE, version=_MAYBE,
                 eol_date=_MAYBE_DAY, status=_STATUS,
                 extended_support_ends=_MAYBE_DAY,
                 vendor_says_unsupported={"type": "boolean"},
-                vendor_notice_url=_MAYBE,
+                vendor_notice_url=_MAYBE, date_source=_MAYBE,
+                date_checked=_MAYBE_DAY,
                 exceptions=_array(_EXCEPTION))
 _REVIEW = _obj(review_id=_TEXT, quarter=_TEXT, completed_on=_DAY,
                reviewer_role=_MAYBE)
