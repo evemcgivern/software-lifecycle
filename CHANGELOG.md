@@ -10,6 +10,8 @@
 - The register has an optional `vendor_notice` column for a version that
   its vendor calls unsupported with no date. A new tool,
   `applications_vendor_unsupported`, lists those applications.
+- The register also has an optional `extended_support_ends` date column. It is
+  returned in every answer and never changes the status.
 
 ## 0.9.0 - 2026-11-26
 
