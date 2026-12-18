@@ -28,6 +28,29 @@ The inventory is confidential. Follow these rules:
 Full steps, ready-made prompts and privacy notes are in
 [docs/assistant-setup.md](docs/assistant-setup.md).
 
+## If a user asks you to help fill in their register or inventory
+
+The data is confidential. You guide the user. The user keeps the data.
+
+- Do not open the register or inventory files. Do not ask the user to
+  paste rows into the chat. A header row (column names only) is allowed.
+- Never put the user's data into this repo, an issue or a commit.
+- Steps, with the register first:
+  1. Tell the user to copy `templates/register/` to a folder outside the
+     repo.
+  2. Use "What goes in the files" in `docs/register.md` to explain each
+     column. The first line of each template file lists the columns.
+  3. Match the columns of the user's own export (a spreadsheet, a
+     discovery tool, a device list) to the template columns by name. The
+     user does the copying.
+  4. Tell the user to leave an unknown date blank. Never estimate a date.
+     A version with no `eol_date` has the status `unknown`.
+  5. Run `python3 swlc_register_mcp.py --register FOLDER --check`. Report
+     the counts and the error text. Name the file and column to fix.
+- For an inventory, follow the steps in the section above. Use
+  `preflight` the same way.
+- Say "Not found" or "Unverified" instead of guessing.
+
 ## If a user asks a question about their software or register
 
 Use the itam-expert skill, `skills/itam-expert/SKILL.md`. It covers
