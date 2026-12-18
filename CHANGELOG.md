@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- New demo: an application register, with 1,000 made-up applications, and a separate read-only MCP
+  server, `swlc_register_mcp.py`. It can also read your own register from
+  six CSV files, and then returns only IDs unless you add
+  `--include-names`. See `docs/register.md`. The command-line
+  tool and `swlc_mcp.py` do not change.
+- The register has an optional `vendor_notice` column for a version that
+  its vendor calls unsupported with no date. A new tool,
+  `applications_vendor_unsupported`, lists those applications.
+- The register also has an optional `extended_support_ends` date column. It is
+  returned in every answer and never changes the status.
+
 ## 0.9.0 - 2026-11-26
 
 ### When you upgrade

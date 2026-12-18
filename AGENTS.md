@@ -12,6 +12,8 @@ The inventory is confidential. Follow these rules:
 - Do not open, read, print, summarise or quote the inventory, or the files
   `report.md`, `report.csv` and `report.json`. Do not upload or attach them.
   Tell the user where the report files are and let them read the files.
+- Do not open the files of the user's application register. You may run
+  `python3 swlc_register_mcp.py --register FOLDER --check`.
 - Run no networked command. Run `refresh_data.py` only if the user asks
   for it by name.
 - Say "Not found" or "Unverified" instead of guessing.
@@ -43,6 +45,11 @@ No install step. Run from the repo root.
 - `software_lifecycle.py`: entry point.
 - `swlc_mcp.py`: the counts-only MCP server for desktop chat apps (two
   tools, standard library only). See `docs/mcp-setup.md`.
+- `swlc_register_mcp.py`: a separate read-only MCP server over an
+  application register: the made-up one in `examples/register/` (written by
+  `examples/generate_register.py`), or the user's own with `--register`.
+  Names are returned only with `--include-names`. A caller cannot pass a
+  path. Blank files are in `templates/register/`. See `docs/register.md`.
 - `mcpb/`: the Claude Desktop package sources (`manifest.json`,
   `pyproject.toml`, a short `README.md`). The version comes from
   `VERSION` at build time.

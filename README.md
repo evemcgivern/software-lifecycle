@@ -37,6 +37,7 @@ Pick the row that fits you.
 |---|---|
 | Have an AI assistant run it for me (Claude Code, Codex, ChatGPT desktop app, GitHub Copilot, or a chat assistant that guides me) | [docs/assistant-setup.md](docs/assistant-setup.md) |
 | Let Claude Desktop or the ChatGPT desktop app run only the counts, through a small local server (optional, advanced; tested once on one Mac, with parts Unverified; use the full path to Python; a one-click package was installed and run once on one Mac, the rest Unverified) | [docs/mcp-setup.md](docs/mcp-setup.md) |
+| See a demo application register that an agent can query over MCP (made-up data) | [docs/register.md](docs/register.md) |
 | Run it myself in a terminal | [docs/quick-start.md](docs/quick-start.md) |
 | Understand a report as an analyst or consultant | [examples/sample-report.md](examples/sample-report.md) shows a report. [docs/glossary.md](docs/glossary.md) explains the words. [docs/usage.md](docs/usage.md) has the details. [docs/sop.md](docs/sop.md) and [docs/checklist.md](docs/checklist.md) cover the quarterly review. |
 | Export from Flexera, ServiceNow or Rapid7 | [docs/platform-guide.md](docs/platform-guide.md) |
@@ -171,6 +172,23 @@ for running the tool through an AI assistant. The assistant can still read
 that file, so tell it not to. See "Privacy and security" below.
 
 </details>
+
+## Demo application register
+
+A second, separate MCP server, `swlc_register_mcp.py`, answers questions about
+a register of applications (yours, or 1,000 made-up ones): which run past end of life, which have no
+owner and which are due for review. It is meant for small and medium
+businesses, not large enterprises. See [docs/register.md](docs/register.md)
+and its [entity relationship diagram](docs/erd/register.png).
+
+Demonstrated: a six-table data model, five read-only tools with output
+schemas, tests that record no network call, started process or file write
+while serving, one question answered through Claude Code on macOS, and your
+own register from six CSV files, with names hidden unless you turn them on.
+
+Not demonstrated: other clients or systems, a database, sign-in or roles,
+a real organisation's register, speed, a sandbox or an independent security
+assessment.
 
 ## Install
 
