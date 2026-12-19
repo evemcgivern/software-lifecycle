@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.10.0 - 2026-12-18
+
 - New demo: an application register, with 1,000 made-up applications, and a separate read-only MCP
   server, `swlc_register_mcp.py`. It can also read your own register from
   six CSV files, and then returns only IDs unless you add
