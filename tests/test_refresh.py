@@ -145,17 +145,40 @@ class CheckKevTests(unittest.TestCase):
                               (ids, ""), (ids, " " * 15),
                               (ids, "!!! invalid reason"),
                               (ids, "first line\nsecond line"),
-                              (ids + "\n", reason)):
+                              (ids + "\n", reason),
+                              (ids.lower(), reason), ("," + ids, reason),
+                              (ids + ",", reason),
+                              (ids.replace(",", ", "), reason),
+                              (ids.replace("2099-0001", "\uff12\uff10\uff19"
+                                           "\uff19-0001"), reason)):
             with self.subTest(approved=approved, why=why):
                 self.assertTrue(rd.check_kev(new, old, allow_removed=True,
                                              approved_removals=approved,
                                              removal_reason=why))
+        # The same IDs in another order are the same approval.
+        self.assertEqual(rd.check_kev(
+            new, old, allow_removed=True,
+            approved_removals="CVE-2099-0002,CVE-2099-0001",
+            removal_reason=reason), [])
         self.assertTrue(rd.check_kev(new, old, allow_bulk=True))
         self.assertTrue(rd.check_kev(new, old, approved_removals=ids,
                                      removal_reason=reason))
         self.assertTrue(rd.check_kev(old, old, allow_removed=True,
                                      approved_removals=ids,
                                      removal_reason=reason))
+
+    def test_removal_approval_has_a_length_limit(self):
+        # Seventy IDs fit in 1,024 characters; eighty do not, even when
+        # they are exactly the removed IDs.
+        reason = "Reviewed CISA catalog change"
+        for count, fits in ((70, True), (80, False)):
+            old, new = kev_obj(count + 1000), kev_obj(1000, start=count + 1)
+            ids = ",".join("CVE-2099-%04d" % n for n in range(1, count + 1))
+            with self.subTest(count=count):
+                fails = rd.check_kev(new, old, allow_removed=True,
+                                     approved_removals=ids,
+                                     removal_reason=reason)
+                self.assertEqual(fails == [], fits, fails)
 
     def test_removal_approval_never_bypasses_other_checks(self):
         new, old = kev_obj(100, start=2), kev_obj(100)

@@ -237,6 +237,15 @@ def kev_guards(text):
             problems.append("a valid removal approval was refused")
         for bad in ({"APPROVED_REMOVALS_INPUT": ""},
                     {"APPROVED_REMOVALS_INPUT": "CVE-2099-0001\nchanged=true"},
+                    {"APPROVED_REMOVALS_INPUT": "cve-2099-0001"},
+                    {"APPROVED_REMOVALS_INPUT": ",CVE-2099-0001"},
+                    {"APPROVED_REMOVALS_INPUT": "CVE-2099-0001,"},
+                    {"APPROVED_REMOVALS_INPUT":
+                     "CVE-2099-0001, CVE-2099-0002"},
+                    {"APPROVED_REMOVALS_INPUT": "CVE-\uff12\uff10\uff19"
+                     "\uff19-0001"},
+                    {"APPROVED_REMOVALS_INPUT": ",".join(
+                        "CVE-2099-%04d" % n for n in range(1, 80))},
                     {"REMOVAL_REASON_INPUT": ""},
                     {"REMOVAL_REASON_INPUT": "reason: not safe text"},
                     {"REMOVAL_REASON_INPUT": " " * 20},
@@ -256,6 +265,11 @@ def kev_guards(text):
     publish = step_script(text, "Create the data release")
     if "pattern='^[A-Za-z0-9 .,;()_-]{10,200}$'" not in publish:
         problems.append("publish step does not recheck the reason pattern")
+    for needle, what in (
+            ("[[ $APPROVED_REMOVALS =~ $ids_pattern ]]", "the ID pattern"),
+            ('"${#APPROVED_REMOVALS}" -gt 1024', "the length limit")):
+        if needle not in publish:
+            problems.append("publish step does not recheck %s" % what)
     return problems
 
 
