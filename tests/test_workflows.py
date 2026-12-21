@@ -161,7 +161,7 @@ def run_script(script, env, cwd, stubs=None):
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             universal_newlines=True, timeout=60)
         files = {}
-        for name in ("output", "stub.log"):
+        for name in ("output", "stub.log", "summary"):
             path = tmp / name
             files[name] = path.read_text() if path.exists() else ""
         return proc.returncode, proc.stdout, files
@@ -177,6 +177,7 @@ GOOD_REASON = "Bulk backfill approved after reading the CISA notice"
 def _mode(text, cwd, **env):
     base = {"IS_MANUAL": "true", "REF": "refs/heads/main",
             "DRY_RUN_INPUT": "", "ALLOW_REMOVED_INPUT": "false",
+            "APPROVED_REMOVALS_INPUT": "", "REMOVAL_REASON_INPUT": "",
             "OVERRIDE_INPUT": "false", "OVERRIDE_REASON": ""}
     base.update(env)
     code, out, files = run_script(step_script(text, MODE_STEP), base, cwd)
@@ -210,7 +211,9 @@ def kev_guards(text):
         for env in ({"REF": "refs/heads/feature", "OVERRIDE_INPUT": "true",
                      "OVERRIDE_REASON": GOOD_REASON},
                     {"REF": "refs/heads/feature",
-                     "ALLOW_REMOVED_INPUT": "true"}):
+                     "ALLOW_REMOVED_INPUT": "true",
+                      "APPROVED_REMOVALS_INPUT": "CVE-2099-0001",
+                      "REMOVAL_REASON_INPUT": GOOD_REASON}):
             code, _ = _mode(text, cwd, **env)
             if code == 0:
                 problems.append("an override ran on a branch other than main")
@@ -224,6 +227,32 @@ def kev_guards(text):
                              OVERRIDE_REASON=GOOD_REASON, DRY_RUN_INPUT="false")
         if code != 0 or values.get("allow_bulk") != "true":
             problems.append("a valid override on main was refused")
+        approval = {"ALLOW_REMOVED_INPUT": "true",
+                    "APPROVED_REMOVALS_INPUT": "CVE-2099-0001,CVE-2099-0002",
+                    "REMOVAL_REASON_INPUT": GOOD_REASON}
+        code, values = _mode(text, cwd, **approval)
+        if (code != 0 or values.get("approved_removals") !=
+                approval["APPROVED_REMOVALS_INPUT"]
+                or values.get("removal_reason") != GOOD_REASON):
+            problems.append("a valid removal approval was refused")
+        for bad in ({"APPROVED_REMOVALS_INPUT": ""},
+                    {"APPROVED_REMOVALS_INPUT": "CVE-2099-0001\nchanged=true"},
+                    {"APPROVED_REMOVALS_INPUT": "cve-2099-0001"},
+                    {"APPROVED_REMOVALS_INPUT": ",CVE-2099-0001"},
+                    {"APPROVED_REMOVALS_INPUT": "CVE-2099-0001,"},
+                    {"APPROVED_REMOVALS_INPUT":
+                     "CVE-2099-0001, CVE-2099-0002"},
+                    {"APPROVED_REMOVALS_INPUT": "CVE-\uff12\uff10\uff19"
+                     "\uff19-0001"},
+                    {"APPROVED_REMOVALS_INPUT": ",".join(
+                        "CVE-2099-%04d" % n for n in range(1, 80))},
+                    {"REMOVAL_REASON_INPUT": ""},
+                    {"REMOVAL_REASON_INPUT": "reason: not safe text"},
+                    {"REMOVAL_REASON_INPUT": " " * 20},
+                    {"ALLOW_REMOVED_INPUT": "false"}):
+            code, _ = _mode(text, cwd, **dict(approval, **bad))
+            if code == 0:
+                problems.append("an invalid removal approval was accepted")
         for dry_input, expected in (("", "true"), ("true", "true"),
                                     ("false", "false")):
             code, values = _mode(text, cwd, DRY_RUN_INPUT=dry_input)
@@ -236,6 +265,11 @@ def kev_guards(text):
     publish = step_script(text, "Create the data release")
     if "pattern='^[A-Za-z0-9 .,;()_-]{10,200}$'" not in publish:
         problems.append("publish step does not recheck the reason pattern")
+    for needle, what in (
+            ("[[ $APPROVED_REMOVALS =~ $ids_pattern ]]", "the ID pattern"),
+            ('"${#APPROVED_REMOVALS}" -gt 1024', "the length limit")):
+        if needle not in publish:
+            problems.append("publish step does not recheck %s" % what)
     return problems
 
 
@@ -760,6 +794,38 @@ class GuardBehaviourTests(unittest.TestCase):
 
     def test_kev_daily_guards_hold(self):
         self.assertEqual(kev_guards(read("kev-daily.yml")), [])
+
+    def test_kev_failure_is_visible_in_log_and_summary(self):
+        script = step_script(read("kev-daily.yml"), "Check the new KEV snapshot")
+        with tempfile.TemporaryDirectory() as cwd:
+            code, log, files = run_script(
+                script, {"ALLOW_REMOVED": "false", "ALLOW_BULK": "false"},
+                cwd, stubs={"python3": (
+                    'echo "KEV gate failed: removed CVE-2099-0001" >&2\n'
+                    'echo "Removed CVE-2099-0001 | Vendor | Product" > "$RUNNER_TEMP/digest.md"\n'
+                    'exit 1')})
+        self.assertEqual(code, 1)
+        self.assertIn("KEV gate failed: removed CVE-2099-0001", log)
+        self.assertIn("KEV gate failed: removed CVE-2099-0001", files["summary"])
+        self.assertIn("Removed CVE-2099-0001 | Vendor | Product", files["summary"])
+
+    def test_kev_gate_passes_exact_approval_as_arguments(self):
+        script = step_script(read("kev-daily.yml"), "Check the new KEV snapshot")
+        with tempfile.TemporaryDirectory() as cwd:
+            code, log, files = run_script(
+                script, {"ALLOW_REMOVED": "true", "ALLOW_BULK": "false",
+                         "APPROVED_REMOVALS": "CVE-2099-0001,CVE-2099-0002",
+                         "REMOVAL_REASON": GOOD_REASON},
+                cwd, stubs={"python3": (
+                    'printf "%s\\n" "$@" > "$STUB_LOG"\n'
+                    'echo "Digest" > "$RUNNER_TEMP/digest.md"')})
+        self.assertEqual(code, 0, log)
+        args = files["stub.log"].splitlines()
+        self.assertIn("--allow-removed", args)
+        self.assertEqual(args[args.index("--approved-removals") + 1],
+                         "CVE-2099-0001,CVE-2099-0002")
+        self.assertEqual(args[args.index("--removal-reason") + 1], GOOD_REASON)
+        self.assertNotIn("--allow-bulk", args)
 
     def test_kev_daily_guard_mutations_are_caught(self):
         text = read("kev-daily.yml")
