@@ -66,6 +66,15 @@ A removal is not evidence that a risk has been resolved.
    reason are recorded in the run summary and release notes. Close the
    failure issue once the release passes.
 
+Two limits apply to an approval:
+
+- `approved_removals` holds at most 1,024 characters, which is about 70
+  CVE IDs. A larger removal cannot be approved in one run. The job stays
+  stopped. Keep the last verified release and open an issue.
+- A change of more than 20% in the entry count also stops the job. That
+  check is separate. It needs `override_gate=true` and its own reason, in
+  addition to the removal approval.
+
 For a local comparison of already downloaded snapshots:
 
 ```sh
