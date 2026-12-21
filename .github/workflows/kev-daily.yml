@@ -21,9 +21,17 @@ on:
         type: boolean
         default: true
       allow_removed:
-        description: "Accept KEV entries that CISA removed (check the CISA notice first; main only)"
+        description: "Accept only reviewed removals listed below (main only)"
         type: boolean
         default: false
+      approved_removals:
+        description: "Exact comma-separated CVE IDs removed (no spaces or duplicates)"
+        type: string
+        default: ""
+      removal_reason:
+        description: "Reason for accepting removals after reviewing CISA evidence (10 to 200 characters, no links)"
+        type: string
+        default: ""
       override_gate:
         description: "Accept a bulk change: relaxes only the count, added and changed limits (main only)"
         type: boolean
@@ -57,6 +65,8 @@ jobs:
       release_id: ${{ steps.assemble.outputs.release_id }}
       zip_sha256: ${{ steps.assemble.outputs.zip_sha256 }}
       override_reason: ${{ steps.mode.outputs.override_reason }}
+      approved_removals: ${{ steps.mode.outputs.approved_removals }}
+      removal_reason: ${{ steps.mode.outputs.removal_reason }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,11 +91,15 @@ jobs:
           REF: ${{ github.ref }}
           DRY_RUN_INPUT: ${{ inputs.dry_run }}
           ALLOW_REMOVED_INPUT: ${{ inputs.allow_removed }}
+          APPROVED_REMOVALS_INPUT: ${{ inputs.approved_removals }}
+          REMOVAL_REASON_INPUT: ${{ inputs.removal_reason }}
           OVERRIDE_INPUT: ${{ inputs.override_gate }}
           OVERRIDE_REASON: ${{ inputs.override_reason }}
         run: |
           dry_run=false
           allow_removed=false
+          approved_removals=""
+          removal_reason=""
           allow_bulk=false
           reason=""
           if [ "$IS_MANUAL" = "true" ]; then
@@ -99,7 +113,24 @@ jobs:
                 exit 1
               fi
             fi
-            if [ "$ALLOW_REMOVED_INPUT" = "true" ]; then allow_removed=true; fi
+            if [ "$ALLOW_REMOVED_INPUT" = "true" ]; then
+              ids_pattern='^CVE-[0-9]{4}-[0-9]{4,}(,CVE-[0-9]{4}-[0-9]{4,})*$'
+              reason_pattern='^[A-Za-z0-9 .,;()_-]{10,200}$'
+              if ! [[ $APPROVED_REMOVALS_INPUT =~ $ids_pattern ]] || [ "${#APPROVED_REMOVALS_INPUT}" -gt 1024 ]; then
+                echo "allow_removed needs comma-separated CVE IDs, up to 1024 characters."
+                exit 1
+              fi
+              if ! [[ $REMOVAL_REASON_INPUT =~ $reason_pattern ]] || ! [[ $REMOVAL_REASON_INPUT =~ [A-Za-z0-9] ]]; then
+                echo "allow_removed needs a reason of 10 to 200 letters, digits, spaces and . , ; ( ) _ - only."
+                exit 1
+              fi
+              allow_removed=true
+              approved_removals="$APPROVED_REMOVALS_INPUT"
+              removal_reason="$REMOVAL_REASON_INPUT"
+            elif [ -n "$APPROVED_REMOVALS_INPUT" ] || [ -n "$REMOVAL_REASON_INPUT" ]; then
+              echo "Removal approval inputs require allow_removed."
+              exit 1
+            fi
             if [ "$OVERRIDE_INPUT" = "true" ]; then
               pattern='^[A-Za-z0-9 .,;()_-]{10,200}$'
               if ! [[ $OVERRIDE_REASON =~ $pattern ]]; then
@@ -113,11 +144,16 @@ jobs:
           {
             echo "dry_run=$dry_run"
             echo "allow_removed=$allow_removed"
+            echo "approved_removals=$approved_removals"
+            echo "removal_reason=$removal_reason"
             echo "allow_bulk=$allow_bulk"
             echo "override_reason=$reason"
           } >> "$GITHUB_OUTPUT"
           echo "Dry run: $dry_run. Allow removed entries: $allow_removed. Override: $allow_bulk." >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$reason" ]; then echo "Override reason: $reason" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$allow_removed" = "true" ]; then
+            printf 'Approved removals: %s. Removal reason: %s\n' "$approved_removals" "$removal_reason" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Fetch the KEV catalog
         run: python3 -B refresh_data.py kev --out "$RUNNER_TEMP/new"
@@ -154,20 +190,29 @@ jobs:
       - name: Check the new KEV snapshot
         env:
           ALLOW_REMOVED: ${{ steps.mode.outputs.allow_removed }}
+          APPROVED_REMOVALS: ${{ steps.mode.outputs.approved_removals }}
+          REMOVAL_REASON: ${{ steps.mode.outputs.removal_reason }}
           ALLOW_BULK: ${{ steps.mode.outputs.allow_bulk }}
         run: |
           args=(--new "$RUNNER_TEMP/new/kev.json" --old "$RUNNER_TEMP/old-kev.json" --digest "$RUNNER_TEMP/digest.md")
-          if [ "$ALLOW_REMOVED" = "true" ]; then args+=(--allow-removed); fi
+          if [ "$ALLOW_REMOVED" = "true" ]; then
+            args+=(--allow-removed --approved-removals "$APPROVED_REMOVALS" --removal-reason "$REMOVAL_REASON")
+          fi
           if [ "$ALLOW_BULK" = "true" ]; then args+=(--allow-bulk); fi
           if python3 -B refresh_data.py check-kev "${args[@]}" 2> "$RUNNER_TEMP/gate.txt"; then
             cat "$RUNNER_TEMP/digest.md" >> "$GITHUB_STEP_SUMMARY"
           else
+            cat "$RUNNER_TEMP/gate.txt" >&2
             {
               echo "## KEV gate failed"
               echo
               echo "Nothing was published."
               echo
               sed 's/^/- /' "$RUNNER_TEMP/gate.txt"
+              if [ -f "$RUNNER_TEMP/digest.md" ]; then
+                echo
+                cat "$RUNNER_TEMP/digest.md"
+              fi
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
@@ -272,11 +317,20 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_ID: ${{ needs.build.outputs.release_id }}
           OVERRIDE_REASON: ${{ needs.build.outputs.override_reason }}
+          APPROVED_REMOVALS: ${{ needs.build.outputs.approved_removals }}
+          REMOVAL_REASON: ${{ needs.build.outputs.removal_reason }}
         run: |
           pattern='^[A-Za-z0-9 .,;()_-]{10,200}$'
           if [ -n "$OVERRIDE_REASON" ] && ! [[ $OVERRIDE_REASON =~ $pattern ]]; then
             echo "The override reason has an unexpected form."
             exit 1
+          fi
+          ids_pattern='^CVE-[0-9]{4}-[0-9]{4,}(,CVE-[0-9]{4}-[0-9]{4,})*$'
+          if [ -n "$APPROVED_REMOVALS" ] || [ -n "$REMOVAL_REASON" ]; then
+            if ! [[ $APPROVED_REMOVALS =~ $ids_pattern ]] || [ "${#APPROVED_REMOVALS}" -gt 1024 ] || ! [[ $REMOVAL_REASON =~ $pattern ]] || ! [[ $REMOVAL_REASON =~ [A-Za-z0-9] ]]; then
+              echo "Removal approval has an unexpected form."
+              exit 1
+            fi
           fi
           # Data releases are never retagged or edited: stop if the tag exists.
           if gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_ID" > /dev/null 2>&1; then
@@ -295,6 +349,9 @@ jobs:
           EOF
           if [ -n "$OVERRIDE_REASON" ]; then
             printf '\nA person overrode the volume checks for this release.\nOverride reason: %s\n' "$OVERRIDE_REASON" >> notes.md
+          fi
+          if [ -n "$APPROVED_REMOVALS" ]; then
+            printf '\nA person approved these KEV removals: %s\nRemoval reason: %s\n' "$APPROVED_REMOVALS" "$REMOVAL_REASON" >> notes.md
           fi
           gh release create "$RELEASE_ID" release/data.zip release/manifest.json \
             --target "$GITHUB_SHA" --title "Data release $RELEASE_ID" \

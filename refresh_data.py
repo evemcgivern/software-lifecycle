@@ -71,6 +71,7 @@ DATA_FORMAT = 2
 MIN_TOOL_VERSION = "0.7.0"
 COUNT_TOLERANCE = 0.20
 MAX_TEXT = 200
+MAX_REMOVAL_APPROVAL = 1024
 ADDED_MIN, ADDED_SHARE = 50, 0.10      # a normal day adds a handful
 CHANGED_MIN, CHANGED_SHARE = 3, 0.01   # CISA renames a few entries
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
@@ -78,6 +79,7 @@ EOL_CHANGE_SHARE = 0.10
 
 _SHA_RE = re.compile(r"[0-9a-f]{40}")
 _CVE_RE = re.compile(r"CVE-[0-9]{4}-[0-9]{4,}")
+_REASON_RE = re.compile(r"[A-Za-z0-9 .,;()_-]{10,200}")
 _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _PRODUCT_RE = re.compile(r"[a-z0-9][a-z0-9_.-]*")
 _CYCLE_RE = re.compile(r"[a-z0-9.\-+_]+")  # upstream's own releaseCycle rule
@@ -245,12 +247,12 @@ def _content_fails(new, old) -> list:
 
 
 def check_kev(new, old, allow_removed: bool = False,
-              allow_bulk: bool = False) -> list:
+              allow_bulk: bool = False, approved_removals: str = "",
+              removal_reason: str = "") -> list:
     """Publish gate. Returns failure reasons; an empty list means publish.
 
-    allow_removed accepts entries CISA removed. allow_bulk (a person's
-    override) relaxes only the volume checks: the count range, the number
-    of additions and the number of changed entries.
+    Removals require an exact list of CVE IDs and a documented reason.
+    allow_bulk relaxes only the count, addition and change limits.
     """
     fails = []
     try:
@@ -287,9 +289,30 @@ def check_kev(new, old, allow_removed: bool = False,
         fails.append("existing entries whose vendor, product or dateAdded "
                      "changed: %d" % changed)
     removed = old_ids - new_ids
+    # Never echo an unchecked ID from either snapshot or from operator input.
+    if any(not _CVE_RE.fullmatch(cve) or len(cve) > MAX_TEXT for cve in old_ids):
+        fails.append("previous KEV file has invalid CVE IDs")
     if removed and not allow_removed:
         fails.append("entries removed since the previous release: %d"
                      % len(removed))
+    if allow_removed:
+        ids = approved_removals.split(",")
+        if (len(approved_removals) > MAX_REMOVAL_APPROVAL
+                or any(not _CVE_RE.fullmatch(cve) or len(cve) > MAX_TEXT
+                       for cve in ids)
+                or len(set(ids)) != len(ids)):
+            fails.append("approved removals need unique comma-separated CVE IDs")
+        elif set(ids) != removed:
+            fails.append("approved removals do not exactly match the removed CVEs")
+        if (not _REASON_RE.fullmatch(removal_reason)
+                or not re.search(r"[A-Za-z0-9]", removal_reason)):
+            fails.append("approved removals need a valid documented reason")
+    elif approved_removals or removal_reason:
+        fails.append("removal approval inputs require allow_removed")
+    if removed and fails:
+        safe_ids = sorted(cve for cve in removed
+                          if _CVE_RE.fullmatch(cve) and len(cve) <= MAX_TEXT)
+        fails.append("removed CVE IDs: %s" % ", ".join(safe_ids))
     if new.get("license") != LICENCE_NOTE:
         fails.append("the CC0 licence note is missing from the new KEV file")
     return fails
@@ -302,7 +325,7 @@ def _md(text: str) -> str:
 
 
 def kev_digest(new, old) -> str:
-    """Markdown list of entries added since old: cve id, vendor, product."""
+    """Sanitized Markdown lists of added and removed entries."""
     old_ids = {e["cveID"] for e in old["entries"]}
     added = [e for e in new["entries"] if e["cveID"] not in old_ids]
     lines = ["## KEV entries added", "",
@@ -313,6 +336,20 @@ def kev_digest(new, old) -> str:
         lines += ["| %s | %s | %s |" % (_md(e["cveID"]),
                                         _md(e["vendorProject"]),
                                         _md(e["product"])) for e in added]
+    new_ids = {e["cveID"] for e in new["entries"]}
+    removed = sorted((e for e in old["entries"] if e["cveID"] not in new_ids),
+                     key=lambda e: e["cveID"])
+    lines += ["", "## KEV entries removed", "",
+              "Entries removed since the previous data release: %d." % len(removed),
+              ""]
+    if removed:
+        lines += ["| CVE | Vendor | Product |", "| --- | --- | --- |"]
+        for e in removed:
+            cve = e["cveID"]
+            if not _CVE_RE.fullmatch(cve) or len(cve) > MAX_TEXT:
+                cve = "(invalid CVE ID)"
+            lines.append("| %s | %s | %s |" % (cve, _md(e["vendorProject"]),
+                                                _md(e["product"])))
     return "\n".join(lines) + "\n"
 
 
@@ -1110,11 +1147,15 @@ def _parser() -> argparse.ArgumentParser:
     check.add_argument("--new", required=True, metavar="FILE")
     check.add_argument("--old", required=True, metavar="FILE")
     check.add_argument("--allow-removed", action="store_true",
-                       help="accept entries removed from the catalog")
+                       help="accept only explicitly approved removed CVEs")
+    check.add_argument("--approved-removals", default="", metavar="CVES",
+                       help="exact comma-separated list of removed CVE IDs")
+    check.add_argument("--removal-reason", default="",
+                       help="document why the reviewed removals are accepted")
     check.add_argument("--allow-bulk", action="store_true",
                        help="a person's override for a bulk change")
     check.add_argument("--digest", metavar="FILE",
-                       help="write a Markdown list of added entries")
+                       help="write a Markdown list of added and removed entries")
     pack = sub.add_parser("zip", help="zip a data folder reproducibly")
     pack.add_argument("--dir", required=True, metavar="DIR")
     pack.add_argument("--out", required=True, metavar="FILE")
@@ -1158,13 +1199,23 @@ def _run(args) -> int:
         new = _load_json(args.new, "new")
         old = _load_json(args.old, "previous")
         fails = check_kev(new, old, allow_removed=args.allow_removed,
-                          allow_bulk=args.allow_bulk)
+                          allow_bulk=args.allow_bulk,
+                          approved_removals=args.approved_removals,
+                          removal_reason=args.removal_reason)
+        # The failed gate still needs a reviewable diff. Do not render
+        # malformed snapshots, and sanitize feed text in the digest.
+        if args.digest:
+            try:
+                validate_kev(new)
+                validate_kev(old)
+            except DataError:
+                pass
+            else:
+                Path(args.digest).write_text(kev_digest(new, old), "utf-8")
         if fails:
             for reason in fails:
                 print("KEV gate failed: %s" % reason, file=sys.stderr)
             return 1
-        if args.digest:
-            Path(args.digest).write_text(kev_digest(new, old), "utf-8")
         old_ids = {e["cveID"] for e in old["entries"]}
         added = sum(1 for e in new["entries"] if e["cveID"] not in old_ids)
         print("KEV gate passed: %d entries, %d added"

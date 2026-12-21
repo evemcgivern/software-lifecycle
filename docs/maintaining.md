@@ -40,3 +40,39 @@ Some releases add a data key that an older tool rejects (for example
 3. Keep kev-daily off until that release is published.
 
 Done for 0.7.0: `MIN_TOOL_VERSION` is 0.7.0 in that release PR.
+
+## Daily KEV job: reviewing removals
+
+The daily KEV job stops if an entry disappears from the previous verified
+data release. The failed run logs the gate reasons and lists the removed
+CVE IDs; the run summary also has the sanitized vendor and product names.
+A removal is not evidence that a risk has been resolved.
+
+1. Review the removals against the CISA catalog and its change history.
+   Keep the last verified release if the removals cannot be explained.
+2. In Actions, choose **KEV daily data release**, then **Run workflow**
+   on main. Keep `dry_run=true`.
+3. Set `allow_removed=true`, enter every removed ID in
+   `approved_removals` (comma-separated, no spaces or duplicates), and
+   enter a documented `removal_reason` (10 to 200 ASCII letters, digits,
+   spaces or . , ; ( ) _ -; at least one letter or digit; no links).
+   Leave `override_gate=false` unless a separate volume exception is
+   justified. The approved set must exactly equal the removed set;
+   missing, extra, duplicate or stale IDs stop the job.
+4. Check the dry-run summary. Repeat with `dry_run=false` only after
+   approval. The same exact-match gate runs again against the current
+   feed, so a new or changed removal needs a new review.
+5. Verify the published release and attestation. The approved IDs and
+   reason are recorded in the run summary and release notes. Close the
+   failure issue once the release passes.
+
+For a local comparison of already downloaded snapshots:
+
+```sh
+python3 refresh_data.py check-kev --new new.json --old old.json --digest digest.md
+```
+
+The command writes a sanitized change digest even when the gate rejects
+a schema-valid snapshot. To review an exception locally, add
+`--allow-removed --approved-removals CVE-2099-0001 --removal-reason "Reviewed catalog change"`
+with the actual reviewed IDs and reason instead of the example.

@@ -130,12 +130,40 @@ class CheckKevTests(unittest.TestCase):
         new = kev_obj(100, start=2)  # CVE-2099-0001 gone, one added
         fails = rd.check_kev(new, kev_obj(100))
         self.assertTrue(any("removed" in f for f in fails), fails)
-        self.assertFalse(any("CVE-2099-0001" in f for f in fails))
+        self.assertTrue(any("CVE-2099-0001" in f for f in fails))
 
-    def test_removed_entry_passes_with_flag(self):
-        new = kev_obj(100, start=2)
-        self.assertEqual(rd.check_kev(new, kev_obj(100), allow_removed=True),
-                         [])
+    def test_removed_entries_require_exact_approval_and_reason(self):
+        old, new = kev_obj(100), kev_obj(100, start=3)
+        reason = "Reviewed CISA catalog change"
+        ids = "CVE-2099-0001,CVE-2099-0002"
+        self.assertEqual(rd.check_kev(new, old, allow_removed=True,
+                                     approved_removals=ids,
+                                     removal_reason=reason), [])
+        for approved, why in (("", reason), ("CVE-2099-0001", reason),
+                              (ids + ",CVE-2099-0003", reason),
+                              (ids + ",CVE-2099-0001", reason),
+                              (ids, ""), (ids, " " * 15),
+                              (ids, "!!! invalid reason"),
+                              (ids, "first line\nsecond line"),
+                              (ids + "\n", reason)):
+            with self.subTest(approved=approved, why=why):
+                self.assertTrue(rd.check_kev(new, old, allow_removed=True,
+                                             approved_removals=approved,
+                                             removal_reason=why))
+        self.assertTrue(rd.check_kev(new, old, allow_bulk=True))
+        self.assertTrue(rd.check_kev(new, old, approved_removals=ids,
+                                     removal_reason=reason))
+        self.assertTrue(rd.check_kev(old, old, allow_removed=True,
+                                     approved_removals=ids,
+                                     removal_reason=reason))
+
+    def test_removal_approval_never_bypasses_other_checks(self):
+        new, old = kev_obj(100, start=2), kev_obj(100)
+        new["license"] = "unknown"
+        self.assertTrue(rd.check_kev(new, old, allow_removed=True,
+                                     allow_bulk=True,
+                                     approved_removals="CVE-2099-0001",
+                                     removal_reason="Reviewed CISA catalog change"))
 
     def test_missing_licence_note_fails(self):
         fails = rd.check_kev(kev_obj(101, licence=None), kev_obj(100))
@@ -1065,7 +1093,40 @@ class CheckKevCliTests(unittest.TestCase):
             self.assertNotIn("Vendor", out + err)
             code, _, _ = run_cli(["check-kev", "--new", n, "--old", o,
                                   "--allow-removed"])
-            self.assertEqual(code, 1)  # the count gate still fails
+            self.assertEqual(code, 1)
+
+    def test_failure_digest_shows_removed_entries_safely(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = kev_obj(100), kev_obj(100, start=2)
+            old["entries"][0]["vendorProject"] = "Example | Corp"
+            old["entries"][0]["product"] = "<img src=x>\nProduct"
+            n, o = self._files(tmp, new, old)
+            digest = Path(tmp) / "digest.md"
+            args = ["check-kev", "--new", n, "--old", o,
+                    "--digest", str(digest)]
+            code, out, err = run_cli(args)
+            self.assertEqual(code, 1)
+            self.assertIn("CVE-2099-0001", err)
+            self.assertNotIn("Example", out + err)
+            text = digest.read_text("utf-8")
+            self.assertIn("## KEV entries removed", text)
+            self.assertIn("CVE-2099-0001 | Example  Corp |", text)
+            self.assertNotIn("<img", text)
+            code, _, err = run_cli(args + ["--allow-removed",
+                                           "--approved-removals", "CVE-2099-0001",
+                                           "--removal-reason", "Reviewed catalog change"])
+            self.assertEqual(code, 0, err)
+            self.assertIn("CVE-2099-0001", digest.read_text("utf-8"))
+
+    def test_exact_removal_approval_does_not_bypass_count_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            n, o = self._files(tmp, kev_obj(70), kev_obj(100))
+            ids = ",".join("CVE-2099-%04d" % i for i in range(71, 101))
+            code, _, err = run_cli(["check-kev", "--new", n, "--old", o,
+                                    "--allow-removed", "--approved-removals", ids,
+                                    "--removal-reason", "Reviewed catalog change"])
+            self.assertEqual(code, 1)
+            self.assertIn("entry count", err)
 
     def test_added_digest_has_ids_vendor_and_product_only(self):
         with tempfile.TemporaryDirectory() as tmp:
