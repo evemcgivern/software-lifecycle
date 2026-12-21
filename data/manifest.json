@@ -1,6 +1,6 @@
 {
   "data_format": 2,
-  "eol_date": "2026-11-25",
+  "eol_date": "2026-12-21",
   "files": {
     "aliases.json": {
       "sha256": "d5e44680c7a63b08c773bfccc74202abfae1e7cd0d513847837814de95d8906b",
@@ -15,12 +15,12 @@
       "size": 241
     },
     "eol/akeneo-pim.json": {
-      "sha256": "c28b2989f3e8dc3ae2323e34061e69d3431ad82496b9cfe8c40919daf0de4c42",
-      "size": 1553
+      "sha256": "0b17d8a7f629ce2a4981e4cb68427c1d60a80c64dc98adce86b4068aca0d088e",
+      "size": 1642
     },
     "eol/alibaba-ack.json": {
-      "sha256": "fee5f1b1b45cdba0f49b774cbae494823d3ec52f2fb26d427380b19307016bed",
-      "size": 1221
+      "sha256": "2307586ecf1f06373140784f70b7012d6891cecd62b763aaa28e68dc63feeaf7",
+      "size": 1482
     },
     "eol/alibaba-dragonwell.json": {
       "sha256": "dc4342d422474f350ad089df108e6b3e79fcb74c99897bb6a260d0a368b0abb0",
@@ -31,8 +31,8 @@
       "size": 343
     },
     "eol/alpine-linux.json": {
-      "sha256": "9dc629fc4d9be684d69eddfa4dc06224b94996e644cccd232c7ff7c2964ebd08",
-      "size": 2770
+      "sha256": "c1760e1ba9641b0bd05828cbc9ad7950649cf103bbf9e693b22b3d9bde7d7a8b",
+      "size": 2857
     },
     "eol/amazon-aurora-mysql.json": {
       "sha256": "98100eb7030e4d7e19991ebd2f1b1708103efbea6aae4ee3868b379246d039f3",
@@ -67,32 +67,32 @@
       "size": 2341
     },
     "eol/amazon-glue.json": {
-      "sha256": "ec3d08bc376f2a9d7954a77d5c2ed93aae8f76c8b7c38534e069aca06b94c15c",
-      "size": 751
+      "sha256": "721bc4d49f3f9cd54f21d922b8d3ca121d8768dda87300b182fb368b3db509b3",
+      "size": 830
     },
     "eol/amazon-linux.json": {
       "sha256": "6df78cd7ccaeee7fe83e7e2a78b3721249a152412f1fcb3ec89fd85fe1d267f2",
       "size": 2017
     },
     "eol/amazon-mq-activemq.json": {
-      "sha256": "18d41a3a3651de8dccfaa9cdb1d080c15380009498fe6361f2fd0e6464785e55",
-      "size": 424
+      "sha256": "0bf77cd416afe5af4a22db8f2eb26c4db60abe8d0ec32a7164efa02db26d7c0d",
+      "size": 431
     },
     "eol/amazon-mq-rabbitmq.json": {
-      "sha256": "c365557ac9a22da7962e53091d152f79a4ed1ada50ca8f2a157e6b91294ed026",
-      "size": 328
+      "sha256": "95ba257200f56ed532249727702797b797b71c77e297799d15d20b3cc6c994fe",
+      "size": 335
     },
     "eol/amazon-msk.json": {
       "sha256": "c5044eaf7334139176438384b8494d967536028094fda5baff417e5d51c24e24",
       "size": 1602
     },
     "eol/amazon-neptune.json": {
-      "sha256": "076e30a2c5a3a4e26da939ff4808d413a9f3f64c39a7d045619c0e4a5fa246fa",
-      "size": 3506
+      "sha256": "bdfa5a83164a2a64a088a20df1ffa77c88d3776e3b9b1c9b5c0585535f1222a2",
+      "size": 3589
     },
     "eol/amazon-opensearch.json": {
-      "sha256": "633ef8b90dbdb11aecbfba2ad6779bb966897516afd3175181c21129bf130007",
-      "size": 2039
+      "sha256": "e30ecfb9792db6d78571c03e6d0301190562f23281a64679972dd837a68be13d",
+      "size": 2147
     },
     "eol/amazon-rds-mariadb.json": {
       "sha256": "0fa87451928e69f3fb2ea52aabe6cdd6fbc8a8d58b7ec513d2e7d1ebcc67aaa7",
@@ -107,7 +107,7 @@
       "size": 1210
     },
     "eol/android.json": {
-      "sha256": "ecb199852dd917deaba8e7a4e22a7959564e61022d1d1222a5f4a34dd883588f",
+      "sha256": "647a154cf6e3740321b702dcc1edf27410ad52f2401a963599ea7dafd6cb0eec",
       "size": 2771
     },
     "eol/angular.json": {
@@ -119,24 +119,24 @@
       "size": 1044
     },
     "eol/ansible-core.json": {
-      "sha256": "e5b45e439b00df151c01bf7abf0eb9720e235c848e09414e271d135f7df89c74",
+      "sha256": "bdc33d5f9d64a5f091a672e98fc1756590c315a04160660cd7e190c448c9147b",
       "size": 1220
     },
     "eol/ansible.json": {
-      "sha256": "a3d9a0f2ea88919113fbd4973c24553dd2c8fe733b36900db6ee8415ef63502d",
-      "size": 1260
+      "sha256": "db8512bf7eadf3e8274c69e99e75eb2fcbc7930fbbe22ed98d9616617206ea16",
+      "size": 1267
     },
     "eol/ant.json": {
       "sha256": "a4bc5ebfeb23dd8daf68908af555f8a3ea09a907681b227a5eed223343665aaf",
       "size": 255
     },
     "eol/antix.json": {
-      "sha256": "8e8c07aa3abc8a091db9bc09025702f74010d6a8fbeae25541edaadc60acf361",
+      "sha256": "7ef350c6b638c70a9e51f7377482be1556c75b62871f5ac5df234b6208b8255a",
       "size": 801
     },
     "eol/apache-activemq.json": {
-      "sha256": "f1b64f9599eb8cae857f7e9e62511e5d44612db046cd191f8ca08428b517fdd6",
-      "size": 2135
+      "sha256": "33c0121c6a7d01a350d053882e98d1bb5c149ceedc4e1d79714220e66fed6475",
+      "size": 2142
     },
     "eol/apache-airflow.json": {
       "sha256": "628ab9cb5438bfb66b8fa8907947ec971c862120b51d24faad48f7c1c10d8e3b",
@@ -151,8 +151,8 @@
       "size": 5113
     },
     "eol/apache-camel.json": {
-      "sha256": "d41a083d01ce10913d212ddb994db4ae50f79dd54508d2832987bd9d5f9a3eaa",
-      "size": 4152
+      "sha256": "17e3f7b9129e5bc382dd0e5c8b33f606a294e21ccae31c674e2cef405c67535a",
+      "size": 4239
     },
     "eol/apache-cassandra.json": {
       "sha256": "c1d0dee3ba4170712a7108097c2b9f4a74114119d6fd67e4eaf2512c6f3ceccc",
@@ -187,8 +187,8 @@
       "size": 340
     },
     "eol/apache-kafka.json": {
-      "sha256": "a3249aed315b15232bc9c57492d7d0bc3d8119bf07e7b89fbc125e6ec86c2e4a",
-      "size": 3776
+      "sha256": "333341f6c4458a0c51f2c575a41d99739c74e0fefc9dd1517b21798c7e559464",
+      "size": 3783
     },
     "eol/apache-lucene.json": {
       "sha256": "d6d50d8706b8ee1b6d3eb258722ac752b946314ce2bd2955e2d17331f8e13b0f",
@@ -199,15 +199,15 @@
       "size": 932
     },
     "eol/apache-nifi.json": {
-      "sha256": "634975fa52df64c67b2d3b4cd95759a5d8bce2a60294bd5f40be49238b67cea7",
-      "size": 1987
+      "sha256": "8e2e3754f6ffbb14134c601e2a47c20d24581b932d1bd16c7e0f22fd8db1d54c",
+      "size": 2074
     },
     "eol/apache-pulsar.json": {
       "sha256": "943164ca51080c5cfe018ca8ad1c8743fcd420a3790011bb334c6c9ee8328a89",
       "size": 1850
     },
     "eol/apache-spark.json": {
-      "sha256": "9134757cda94234ccba080c95424b73b2d21025a80ee3773d8d4ae2f4f602ee4",
+      "sha256": "6c5bbad2b544c46ee89162d3c46b04bc9585b12251ea43fb314c47f726b51164",
       "size": 1895
     },
     "eol/apache-struts.json": {
@@ -215,23 +215,23 @@
       "size": 990
     },
     "eol/apache-subversion.json": {
-      "sha256": "3af379fc19b25e88d0c2d00fd25d99ab3962b3c78f1f2e984700adbd3b731540",
-      "size": 1258
+      "sha256": "448a33ea29fca916f21b7b433879719f3c3a76a6cd169d487f462e040fab8e17",
+      "size": 1259
     },
     "eol/api-platform.json": {
-      "sha256": "cf3ed67d6eceb86bd531c0e03a5b2ab60443be5ff97d180baa2800f70ad9ea44",
-      "size": 2159
+      "sha256": "65f567e946dcad584c7f500dc76a5465e1f169c1e42aff5f41dcdfef9a19d2e8",
+      "size": 2267
     },
     "eol/apple-watch.json": {
       "sha256": "4ef034d9b4f75241b54a67670593b30d59104a51dd1243ffba201349b04fd702",
       "size": 1747
     },
     "eol/arangodb.json": {
-      "sha256": "df99e9d5eec3fd17a9666c4df650f3953a1afa097730cab2925be926790188f0",
-      "size": 1187
+      "sha256": "fd752cd21631ca37550cf0cb4fa528d07b7332fada6fab8354b03242b039b995",
+      "size": 1266
     },
     "eol/argo-cd.json": {
-      "sha256": "cf00f6a145c8f84557ee0dedc97241bd32072364d770a595933612790f9984d4",
+      "sha256": "617bf320fc08f743424cbab8a9b0d4d091cd1bdd4b41dc74695b652708612d6e",
       "size": 2653
     },
     "eol/argo-workflows.json": {
@@ -239,16 +239,16 @@
       "size": 591
     },
     "eol/artifactory.json": {
-      "sha256": "9468da6898f438839d3da727c6f2de4abe09179f794227d4c3219698aadc775b",
+      "sha256": "c64c01b82acb357d6e04873551729eb89b52ea093546e70fb2f6a10a5813a9a6",
       "size": 2708
     },
     "eol/authentik.json": {
-      "sha256": "892680c72c0f4ba29c7552b57b2b55d7c9e28282249fc8881c55f242b650e847",
-      "size": 1063
+      "sha256": "5a5c8d2f7ba3c430bf2a771267825631e50458285510dc1587fdd3e1ecff8667",
+      "size": 1153
     },
     "eol/aws-lambda.json": {
-      "sha256": "3c92dcc34b2b1e3361b0a2527799d0bfab882e70f5bca68ccc061b5855c29965",
-      "size": 6282
+      "sha256": "9bbf87b3a757a809df263198b83581ebfffa6978022cbbb3ebf7ae1c3055f61c",
+      "size": 6526
     },
     "eol/azul-zulu.json": {
       "sha256": "4b3877d58b0c8644a6f27e406d205c886800d17ba68a505ad354bdcb8673a78d",
@@ -283,15 +283,15 @@
       "size": 673
     },
     "eol/beats.json": {
-      "sha256": "747874362207064a6210dc57346b352119c2b264d5f06ac523ad23c1d9b492fb",
-      "size": 1021
+      "sha256": "5667d8ef3c435cdc2efe00fb17fd8f08fcea7f63ee615081febde08d363fb057",
+      "size": 1107
     },
     "eol/behat.json": {
       "sha256": "84f1ae5fb7821207f48ac9d417b88e188a6965c8a0814db6145babe44c3b2745",
       "size": 327
     },
     "eol/bellsoft-liberica.json": {
-      "sha256": "0d03ea542b461376ede11aa6a11f809a09e92547d39c6be126edf0b59b0524c4",
+      "sha256": "3638585f3407578283785cd2582cd80173160d227c04bec7117a2f19721ba926",
       "size": 2464
     },
     "eol/big-ip.json": {
@@ -299,16 +299,16 @@
       "size": 3593
     },
     "eol/bigbluebutton.json": {
-      "sha256": "31cbf39e720c89ab0d457b60f1a32217d94b83877ea38b9b0d651aa7e7f7d7bf",
-      "size": 419
+      "sha256": "05486c27565055a073717088a3c24d24e2a36f2875eb05b2fce3da1a7b966df7",
+      "size": 426
     },
     "eol/bind-9.json": {
       "sha256": "967480991bd7cae55764b0aee84dfa56d1559e7465c26f96551cb3a4626235e9",
       "size": 344
     },
     "eol/bitbucket.json": {
-      "sha256": "fb821ac7d76deb022ee177d0f61950a66425bab41bfa8b948704a0177a846002",
-      "size": 10964
+      "sha256": "e5423360c437ca39492cfa5184717935fb9c955df16d0914e5ba167e313599e7",
+      "size": 11058
     },
     "eol/bitcoin-core.json": {
       "sha256": "a3e45f884e311a728c81b24216b79a47b9a002dfeb1604e38e188fb292785c63",
@@ -355,7 +355,7 @@
       "size": 455
     },
     "eol/centreon.json": {
-      "sha256": "e8d5bc3e8253de2dc1b8c4505f3811beea9bbf8d84c435a16f14b918cec98690",
+      "sha256": "fd75b8680ee7b2d32e8195077069c25e7e056af167ca58deef947ef10d170f66",
       "size": 1878
     },
     "eol/ceph.json": {
@@ -363,40 +363,40 @@
       "size": 1107
     },
     "eol/cert-manager.json": {
-      "sha256": "938519eafa0d0646d68944a8fc7cd9fef97b27c1debf4eae663916b5dbc2ad02",
-      "size": 1033
+      "sha256": "e9b4c421df256547357503dab27561d59fb0624dd4b3d8fd05d1ced42b6b489b",
+      "size": 1120
     },
     "eol/cfengine.json": {
       "sha256": "4b7c9d0733454e841e8d0a210e71feaf79a06d256dbf4d410e43f59ab4ab70d4",
       "size": 1301
     },
     "eol/checkmk.json": {
-      "sha256": "c15485f65bdbe528129d0b0ad0de1c2800ab1114f3d7d76f14ccde4700ac8443",
+      "sha256": "b8b0e35ed81b328d4373f46f6e2ac47baae3254299d360c2fc3d74c7250bebe5",
       "size": 519
     },
     "eol/chef-infra-client.json": {
-      "sha256": "ea91d9a9a85c36c1d8751a5f8ba16dbd897ad321466f6d7294f176c0ccd5b2f0",
-      "size": 1121
+      "sha256": "01a8993a6aa32386c524f1d06722627d4ad11f37507b4e39827dec233e45dac9",
+      "size": 1128
     },
     "eol/chef-infra-server.json": {
-      "sha256": "af226a2785f8e9cbdcdd88df7b417fbae04a5916251ed672bc53800083beb175",
-      "size": 558
+      "sha256": "5b44166453bfe47cd4025e3aebd8ba916dcdff62aa6e8f1df1174cbf4f230543",
+      "size": 573
     },
     "eol/chef-inspec.json": {
-      "sha256": "67d1c26eb002fa6e1eb2b314f4c9c297f8d0641de58bcc11c7f567bedc32192c",
-      "size": 772
+      "sha256": "82d99e79ad4290eb8733b8dbf1c13239c739d5250ba65ce0e1281a97660f3e25",
+      "size": 779
     },
     "eol/chef-supermarket.json": {
-      "sha256": "bbfc8d754d62a2df161841ab8f59fa77ed54a6f0f864b370e7197356e241b46e",
-      "size": 332
+      "sha256": "d2128afe641c88572d492f60783d34843a98ee60262cc24b0fd06bc57d9c6043",
+      "size": 339
     },
     "eol/chef-workstation.json": {
-      "sha256": "4ed34d4a825ccb754c59eb8408d4ce564e9458293bd6dff60a3ccc5ed6c8c7b4",
-      "size": 672
+      "sha256": "7830cac0d989f81c8c6e340cb13861d771087b1ea9f1ebba97f6d2d834b484a6",
+      "size": 786
     },
     "eol/chrome.json": {
-      "sha256": "95459327232121dbe855708c59197e755035c15da3929bfd1e914cba702754ad",
-      "size": 12894
+      "sha256": "0eb89241385ec95a7a425a22fa72c638cd5b0b387682dc3ae640c8419d2ae05c",
+      "size": 12980
     },
     "eol/chromecast.json": {
       "sha256": "79a708526e8a85e11122599e4ab5bbd7d1e7cace0bcf6675a20705d33357d21a",
@@ -415,7 +415,7 @@
       "size": 3834
     },
     "eol/ckeditor.json": {
-      "sha256": "d28ec5a63505c4743e03efb78413833f1e6ddcf738f5256186b1c4c98ec6938c",
+      "sha256": "c7b501c8efdf12d9aa42402cb6421fa3c38a1320b25d7be96998f6c51b5a9a73",
       "size": 231
     },
     "eol/clamav.json": {
@@ -447,16 +447,16 @@
       "size": 2899
     },
     "eol/coder.json": {
-      "sha256": "ef74772dd315ec2e4d7d0717f6656f2179601121c123bb096f4e9261805a019c",
-      "size": 4802
+      "sha256": "9a567c12d9a78f43af473f9f6879cb2bfade8cd93c852e11aaf399766151100c",
+      "size": 4955
     },
     "eol/coldfusion.json": {
       "sha256": "c3926e642fdae1cedd0078979c1a2ee437f68fe3569bda150cc1dead28937509",
       "size": 867
     },
     "eol/commvault.json": {
-      "sha256": "94c01307d0095b8a9cbf7022863d3034791f1af4c36cb15bff9e0248d55b28f3",
-      "size": 612
+      "sha256": "2286800c4e26f5e11688e05154c844a5daf831b6b00061554d7944c417ccfc57",
+      "size": 700
     },
     "eol/composer.json": {
       "sha256": "f85bdc593fdb9d6994e07f2fad293ee4ef5cce1059e764af13a39c87b8d9e400",
@@ -467,8 +467,8 @@
       "size": 336
     },
     "eol/confluence.json": {
-      "sha256": "35e74642e102cd515365e0296d4cedfc3e4667a074a9626262026885d2102a8e",
-      "size": 7780
+      "sha256": "3c7c31e8172edcee77693cb185e7c47c143f1a90ed54d1152d3aa87f225641ec",
+      "size": 7860
     },
     "eol/consul.json": {
       "sha256": "f2cf68fd71d7937e81e460ce30a051409dffb42a4539662224e15d4f16d60184",
@@ -483,8 +483,8 @@
       "size": 1847
     },
     "eol/contour.json": {
-      "sha256": "f853c2976fef3ac306c8e787b5798d36b68755a36fb75ea81c5dc921df553889",
-      "size": 852
+      "sha256": "16a0c6843ca8e305570827279ced51f6fd4c00a028b421c11e024ca3a02e73b0",
+      "size": 866
     },
     "eol/controlm.json": {
       "sha256": "e85bd688f0afd5b2ceb8027c70d0885bfb7fbb1794b5d2932fbf0192ed4bca46",
@@ -531,12 +531,12 @@
       "size": 947
     },
     "eol/devuan.json": {
-      "sha256": "b8108d06030c4564d347b9bc14f8184f76a31f627cf1b4e6c12abd4e0bafdea9",
+      "sha256": "1a685c3520702892f6f8dfaac61d70d91a20a4a948cec0b4ab3fd511822eb64b",
       "size": 507
     },
     "eol/discourse.json": {
-      "sha256": "b3ee04127aca5b9f86d8efd08e24aea255efbdb60e8ed3dbea1584d27abde3ef",
-      "size": 1246
+      "sha256": "6587237459ed0eb7b2b917d711986214a6f3fa836e177141bdecdfecf043c89c",
+      "size": 1336
     },
     "eol/django.json": {
       "sha256": "c5d06398cc774bb5fe558a252d2ace1fcbb459e9104eacabd27752060bfba5dc",
@@ -563,8 +563,8 @@
       "size": 746
     },
     "eol/drupal.json": {
-      "sha256": "5c77dfae05a0fe25e541f4dee13d0333a5d362b0fadb951e12654b540abbc19e",
-      "size": 3057
+      "sha256": "d66ce4c0c59cc4252a9bf17d0ecb24c410d000a2ce1793ebe3100f6f206d8ee9",
+      "size": 3349
     },
     "eol/drush.json": {
       "sha256": "a17b38837ca3759e3fd5aa20f6c3e31f1e494ad4784d1981d13c878f37a0940a",
@@ -579,12 +579,12 @@
       "size": 1559
     },
     "eol/eclipse-temurin.json": {
-      "sha256": "4675d2c50bbfba8276441e60ab51921bd5fa76ec481ec68a9ea8a6510357c0c8",
+      "sha256": "38fd7733b95330993f2f6dfa93e78ed12d4126dafc4aa919f6645322aff6fcb1",
       "size": 1192
     },
     "eol/elasticsearch.json": {
-      "sha256": "520cc2d44685e5b0f1d5e78efd354a4d8ad29682820352e03df3f7097a01176b",
-      "size": 1021
+      "sha256": "aa9e0337f41a92decfe263a67d428a4c18bb20d167db8e42b6b0abd35217dfd3",
+      "size": 1107
     },
     "eol/electron.json": {
       "sha256": "57a661abb1082cbf38a111c1ea4552f0aef85086334c8618f030b3ca6520e34f",
@@ -595,8 +595,8 @@
       "size": 1926
     },
     "eol/emberjs.json": {
-      "sha256": "11160c58b0d9fcdd9fb815ddd30c5900106e52ed05d257a4426f14e6c392742a",
-      "size": 5178
+      "sha256": "7a3729b31ff8de55d9b121addeabce4e071b76f961d6229260e2d69652e54a6c",
+      "size": 5293
     },
     "eol/envoy.json": {
       "sha256": "cba85940068d017910d9da24af7816331b9d267e4cb922b5d50f303be2c39852",
@@ -635,11 +635,11 @@
       "size": 80
     },
     "eol/fairphone.json": {
-      "sha256": "2e9f97c33be28e120da549d09fac73f3d322d97097e2fdd8147d3c20dbcacc94",
+      "sha256": "3d0fb5b2d7c03cd1f357df4dfb0e21c2cc0042c2ebe2faaa9dc389357e6e2db8",
       "size": 864
     },
     "eol/fedora.json": {
-      "sha256": "505a9b398036eada4de3f7f7ccb7fb378e27d89faa0094b0f9fb11ae400d31ae",
+      "sha256": "2ac37816f69c9dae7aaf49f5212f49f79de4f2959615fa0aebdd06e7f2ddd68c",
       "size": 3819
     },
     "eol/ffmpeg.json": {
@@ -651,8 +651,8 @@
       "size": 1975
     },
     "eol/firefox.json": {
-      "sha256": "c10bb2821a2cb864d52f65fea08f85506f1eb471efa0f866fb5d6ffa6911ec0a",
-      "size": 6091
+      "sha256": "a050cc225011da162250390f3a84320ef86851d4822ea68d10fbe74105ae9ee6",
+      "size": 6177
     },
     "eol/fluent-bit.json": {
       "sha256": "a3843a3bf2dbc5d5f70add981b6a8f30a57949d0db64334bdcafb8cd75db149f",
@@ -683,16 +683,16 @@
       "size": 441
     },
     "eol/freebsd.json": {
-      "sha256": "1130e926e6624f734da078e3688d53c6025c5b1075063a61a452e031fa859c94",
-      "size": 7670
+      "sha256": "ac7832d49883d05f878ee3c3f194dd767d29e4a4450648fc0b1cfcde61cbe6ed",
+      "size": 7757
     },
     "eol/freedesktop-sdk.json": {
       "sha256": "5324615e870ec28c8b42acaf5a29710d6a7bafc356ef89974e9de14bdb670b60",
       "size": 531
     },
     "eol/gatekeeper.json": {
-      "sha256": "a0888061529cf46b2afc1690c63ffab18cebfef56ef132eeac229c1035fcd93b",
-      "size": 1120
+      "sha256": "32ff9b93b814ea158e343e839c08d5e81f9ebc37eb4db013f8a0bcffb4280ab1",
+      "size": 1207
     },
     "eol/geoserver.json": {
       "sha256": "b453483fc8709f40f7ddaac46ab69db5486800f06c40add7d51fe610413a1804",
@@ -707,20 +707,20 @@
       "size": 1409
     },
     "eol/git.json": {
-      "sha256": "e16cb86e0c0c495651b0a28a3d4b1518605339db565b831e17b3dddf819f1688",
-      "size": 1556
+      "sha256": "b5c9779f5cf0ce20157575bbdcbb9a9c53cd38107fda4e392b9c40aaa45c08dc",
+      "size": 1570
     },
     "eol/github-actions-runner-images.json": {
       "sha256": "ae8efc6ff4c0aff9b5847b07726507a5a52e2b452b8bf0cf29b21b2581dfab04",
       "size": 2527
     },
     "eol/gitlab-runner.json": {
-      "sha256": "840b22e7c56a925e62d9011160a4342cf6154a12792c7dc6dfe978a781bda2e5",
-      "size": 2209
+      "sha256": "f9270b2db4dc0e75d7921348d164b70280d56e37dc7c66522b3b8a8c01cfd7bd",
+      "size": 2325
     },
     "eol/gitlab.json": {
-      "sha256": "b4631968ac5ac213a169097913281e0f657251ec3bb6feafb49b63b79015dd37",
-      "size": 8019
+      "sha256": "d1ba4cf9685dcdf9d34e9af20075027224ea8fb72eb15f1bc56895f7ae88304b",
+      "size": 8135
     },
     "eol/gleam.json": {
       "sha256": "5e303f67db11ffc04497b13c73af93eeaa2f68c2785e83d15d08a63c4275bc7a",
@@ -735,12 +735,12 @@
       "size": 80
     },
     "eol/godot.json": {
-      "sha256": "068ed0cdcdf3c2eb1006ad01d90aba48cc2e31dbecefe972c9bfa5e3106850de",
-      "size": 1961
+      "sha256": "ae2d76151e006653bc0cebe2dc5994d2aa032f6a3f4e6d0659eda2d0d17dc732",
+      "size": 2076
     },
     "eol/google-kubernetes-engine.json": {
-      "sha256": "4e3e4333fef331232edc968bfe38b84a504ac81a6a2cb598caffbd49e70501e5",
-      "size": 2439
+      "sha256": "f3859b44f13fd31bd9100dca795cc994779ba88f6401b3fe3279c2c0c68cc196",
+      "size": 3146
     },
     "eol/google-nexus.json": {
       "sha256": "c416d348b6c6b9bc0cbd5fa461fab645e2dfa879c99de7d66e52389a80d37320",
@@ -763,8 +763,8 @@
       "size": 2139
     },
     "eol/grafana.json": {
-      "sha256": "3e4580c4e0f3278b655df97104167882b86747cdcc196e746dde40a45ccd184f",
-      "size": 3460
+      "sha256": "27a9effb52f8a48ccf00b998abb7932069fbc4e4f7e6ae1e37413e00cadc45a9",
+      "size": 3576
     },
     "eol/grails.json": {
       "sha256": "ba266fcbe4c31298268571fafad38156272489f7163c754ba003f8d17c0e8f21",
@@ -799,8 +799,8 @@
       "size": 410
     },
     "eol/haproxy.json": {
-      "sha256": "aff108e7ae52432c8b51eea135cb8512983aa1e2b0d71b07cd088fa9d3cb1f39",
-      "size": 2153
+      "sha256": "2b697d91fe8e2ce8b8743955ae40d5a2e1ec66faf43f52f1d1dd842804be36ac",
+      "size": 2239
     },
     "eol/harbor.json": {
       "sha256": "1fd2b0e078f22ad7cafce3c2cac8ffa48214b075f2b2f17cedf0e9318778924b",
@@ -811,8 +811,8 @@
       "size": 763
     },
     "eol/hashicorp-vault.json": {
-      "sha256": "e7d3fd38ab71eb0d7c8d0ea415b6c3fbc69844b90be0a46493e3015f9cc89173",
-      "size": 1862
+      "sha256": "cc780a15e6f642c9e90dfb43f09925d2b89627d62129cd92c2a311bd6ecd12ba",
+      "size": 1885
     },
     "eol/hbase.json": {
       "sha256": "15b349b1f13b2c4a885e27c9c885356e65ca1c647ffda0497c480baaf81c0f5a",
@@ -827,12 +827,12 @@
       "size": 1849
     },
     "eol/horizon.json": {
-      "sha256": "f8336b957d843333b39ef5770330d6ed469f2c667682aac1b0b2cc40bb8ebcc6",
+      "sha256": "2ac0c8bf56eac2ec36806f3b80a2ee5d8ffa1df5f0f08d59a1fd715d55b8fa23",
       "size": 2216
     },
     "eol/ibm-aix.json": {
-      "sha256": "66565080b536e17b54ee218aec0ea70626e13b0e7d620a5fa9d8110cb1bba599",
-      "size": 1140
+      "sha256": "6b8946cbfe041e4d94f13201cb919ce099412134f75cad0a338e0a807da4a792",
+      "size": 1228
     },
     "eol/ibm-db2.json": {
       "sha256": "c8aefec0975193cf2e2f3b801b3ecd4488ab1f43d2025c08418c3f24de63b862",
@@ -863,12 +863,12 @@
       "size": 942
     },
     "eol/influxdb.json": {
-      "sha256": "a90404765bfc63c509837c3a1fed774780225efa73f89dbe1754802c5be6e20b",
-      "size": 1257
+      "sha256": "bebdc433111888c5b8d6f954b94b8df2fefacd80448e201f663736b4324a9c90",
+      "size": 1264
     },
     "eol/intel-processors.json": {
-      "sha256": "a757a6ec550ad7fed8d0c139fb5baed38c5f4e6181ebb139f8926df671d0aa8f",
-      "size": 3100
+      "sha256": "8b0a0e84953b4174be7bd38a73af815c984e84955f8bb3116de0a5893d58091e",
+      "size": 3107
     },
     "eol/internet-explorer.json": {
       "sha256": "70bbc7774999eb3bf365f081d9abfd3c0a4065b0129e1a31a4d79db89225ef88",
@@ -887,7 +887,7 @@
       "size": 3801
     },
     "eol/ipados.json": {
-      "sha256": "b08e56cab634d472f60f319347cdf64f72c29abff6013ddeb171d3fc10c28be5",
+      "sha256": "ba7bc90968fe6806b1cbd2b24696cb75ab0bc5ac0fcc969ab68b1125b676fdd8",
       "size": 979
     },
     "eol/iphone.json": {
@@ -911,8 +911,8 @@
       "size": 518
     },
     "eol/jenkins.json": {
-      "sha256": "e5eeeb9a21a0d92f5604af86f9c9fba32208375981133723b5c29f39a6731d89",
-      "size": 1657
+      "sha256": "744a3602d90bf680413f2aad133025df4cd693040139fa7c1ac98311fb939707",
+      "size": 1745
     },
     "eol/jfrog-xray.json": {
       "sha256": "e48fe6d0166e599aec4182af3c48a7249099c9d1f792563dc156be62287de3e2",
@@ -923,12 +923,12 @@
       "size": 836
     },
     "eol/jira-service-management.json": {
-      "sha256": "e1ea82cce6910ceeaed439e9c5a707b2ad8a362dd0aed7c5ee207fa35a2981ae",
+      "sha256": "cc8fdc736d98304f82a42b5bf20018a91478510fab1e493c650e23f1422644ed",
       "size": 6063
     },
     "eol/jira-software.json": {
-      "sha256": "8290b68fbf1e6386ffdf0c66129af1cd4bb9eff8e21b0236e4354c50ffc07e03",
-      "size": 8906
+      "sha256": "095be429556ec4afbf2863bc8b7911373e74e5c1bdc1443a68ebb1ccbc47ea79",
+      "size": 8986
     },
     "eol/joomla.json": {
       "sha256": "0dd81556a97d0a55a95b091217a1ff462162d9423c8e16fb09ae131ea5b7c6e0",
@@ -947,19 +947,19 @@
       "size": 214
     },
     "eol/jruby.json": {
-      "sha256": "1243ead6c976c23dc5c3f6ac24b99c989ca08f536aeba0b49323286775cbb9b5",
-      "size": 593
+      "sha256": "aafc003ec3c31660264f2cd801ea3491f3322c533e61558f6061ee2837cff5d7",
+      "size": 600
     },
     "eol/julia.json": {
       "sha256": "065b582acfa14c475b1589a42dab6cc429c480fbb5428526e94cbb44ba355c12",
       "size": 509
     },
     "eol/karpenter.json": {
-      "sha256": "73b26dd086132c3d7eabfeaecc3c5f27212fbc8724a4216444af837319d34544",
+      "sha256": "98d7b64a6e6530cbfa3176a6535d29483c47ee0a7708cca1123ac7b99ae6bc5f",
       "size": 1378
     },
     "eol/kde-plasma.json": {
-      "sha256": "583a11e30640b592a930cb54ae0e1dcb4c02ec7bd5dc76ee9f4fcbada0eefa3a",
+      "sha256": "ae58e12707ed12f2879f21035d2f0c635a95d2ac7caa01ddb0738bf15d2bb1af",
       "size": 1719
     },
     "eol/keda.json": {
@@ -971,12 +971,12 @@
       "size": 2432
     },
     "eol/kiali.json": {
-      "sha256": "a6039451676ba8d311bc516e488012d4b30d530a7f42ad5f9581d8969b53fd4f",
-      "size": 2935
+      "sha256": "6cdd268c4f0c8bf8d18c028bbc8c95b4e666e4f87d5cf52a3dd2b29ba59e7650",
+      "size": 3370
     },
     "eol/kibana.json": {
-      "sha256": "417e55d756f446ea474d22dca683a28afd8b4fd22f62eb3f6e54810b4852f888",
-      "size": 1195
+      "sha256": "30f67395b826233e6a340493b1c23fa0d5b45bd3ceb56bce00b43c23aef03417",
+      "size": 1281
     },
     "eol/kindle.json": {
       "sha256": "136504a3bd4b77a19917ca17b838f5b6f311e1a8bba9d6c95e7a25ca60dff8dc",
@@ -991,12 +991,12 @@
       "size": 3386
     },
     "eol/kong-gateway.json": {
-      "sha256": "a7d4840fd225c319e08443f6dc21249fdeeb6106ba30215e5091033eae5a6274",
-      "size": 1342
+      "sha256": "5f903fea4d2caca57d1a3000217d52405a563c6742b41419e9e186b10c1f062f",
+      "size": 2456
     },
     "eol/kotlin.json": {
-      "sha256": "05a7f510128c536d01cc495c4274c44ef92895e5b40be8403fca86395e24b4c5",
-      "size": 1028
+      "sha256": "530fdd876918df51c3cb6a9eba9d66ba71ca9adbb7cf80c695f6e8096a862640",
+      "size": 1121
     },
     "eol/kubernetes-csi-node-driver-registrar.json": {
       "sha256": "f1803bedd055189258d0fabd9ecd96d499698799a3bd1f479aa21f72af92545c",
@@ -1007,8 +1007,8 @@
       "size": 772
     },
     "eol/kubernetes.json": {
-      "sha256": "bed23459603f6ffae8ac4626bb400e0f68e023e8770ee67ca6f9550109ca4363",
-      "size": 2541
+      "sha256": "bc0f54ac5f0049c906a22071f53aabd16911129b46f594a8de8aeefdc9678e98",
+      "size": 4175
     },
     "eol/kuma.json": {
       "sha256": "1830daa853938d25fe0a7e3b692dfccf2481f81d8a1b860a74db0534bb6800f0",
@@ -1023,8 +1023,8 @@
       "size": 1141
     },
     "eol/ldap-account-manager.json": {
-      "sha256": "e03e7f5f72bf6c42331d788cd8a5e064ca3f910f9cb75cb67c11fa054697dc66",
-      "size": 1114
+      "sha256": "8865c96ca1dbf4b25828f8a5a948200a787db5e9e346d3766511193abd094c3b",
+      "size": 1200
     },
     "eol/libreoffice.json": {
       "sha256": "057e449647c3222ee486e8dbbe7c06c82bf3b66ca70c50056161af11685670a9",
@@ -1035,12 +1035,12 @@
       "size": 1194
     },
     "eol/linux.json": {
-      "sha256": "53c04898934057cbb7c02b14f04ff7525dd08ce4c0294bacc7c9de124089c6c5",
+      "sha256": "dd357d4827eddadf63c4aaa619fac6959037fff651d7aafac6d0d9188d1954b6",
       "size": 3286
     },
     "eol/linuxmint.json": {
-      "sha256": "2b5d53fa1a97786245b9c68db3ef96a30db1e05cdefee917023f7e1b614c0028",
-      "size": 1906
+      "sha256": "ea041c707ee7b385b63ef5683d54b55bf435bf145e4cfe7644de69f1fcbdf439",
+      "size": 1991
     },
     "eol/liquibase-secure.json": {
       "sha256": "0618d82de68dd29c222412adaac4a2bb2ce790b8bcf2507da80200e83b6437a0",
@@ -1059,15 +1059,15 @@
       "size": 337
     },
     "eol/logstash.json": {
-      "sha256": "191fcdc85f4a921d5fd72c953d862d5cfcbe55465d60286897f336a1d84ed9a7",
-      "size": 934
+      "sha256": "2110166f33cbf7b96e8007e2a4b639cf198a82e4b3aaa9afc45ad27a7f18784d",
+      "size": 1020
     },
     "eol/longhorn.json": {
-      "sha256": "29b556129eca43b63cf94d57c120817285fd37807de32030ec359b2d8cb1aa55",
-      "size": 1125
+      "sha256": "54047adedb338db72ac21488848cf763b8954c1d900921dab65e79c878684ef6",
+      "size": 1111
     },
     "eol/looker.json": {
-      "sha256": "a3cd4ba4f43ec6f1747e50745bf07ceb54f32c5462a2a62de4c58745329f819e",
+      "sha256": "d8ad3061006419c300e91365c7de8719c011464053791f63ce23082e3ce97362",
       "size": 6107
     },
     "eol/lua.json": {
@@ -1079,12 +1079,12 @@
       "size": 1975
     },
     "eol/mageia.json": {
-      "sha256": "2590b650032922d80b0fbe42ecccaba305212256d6f584db4a6c97ae3dbe02fd",
+      "sha256": "44d37e79aa1733605dbc2adc5cb78ae6c5f9fa462be14f6e6c3f29423d41230a",
       "size": 844
     },
     "eol/magento.json": {
-      "sha256": "cd407438c047af9473fbe8e1602ab3d57475d4a5b2e3047337cea0c82766ebb6",
-      "size": 3485
+      "sha256": "c13c7f5fce677ecebee1c0401b2de7bf42727d978a6d0e34391722c763e31f66",
+      "size": 3469
     },
     "eol/mandrel.json": {
       "sha256": "34ac99167c025c1691faa2986df508a72a1fc5d12f339c047b7af0f8bf511d6e",
@@ -1095,36 +1095,36 @@
       "size": 3733
     },
     "eol/mastodon.json": {
-      "sha256": "23c2eb8c6e480108bfc3bbdc8c8a766ea9705ddb2b62494bbe2cf79b496e99e4",
-      "size": 1321
+      "sha256": "57c90e7a99ddb4145a7c760cc77beffbbe483dbb08eab02b0132bbb2f4739264",
+      "size": 1407
     },
     "eol/matomo.json": {
       "sha256": "5d97e4d9225c7b62ce00c83c080f8d9c73babecfe91af9e9c91f1d18c6abfa07",
       "size": 666
     },
     "eol/mattermost.json": {
-      "sha256": "9979fc64fae043204871ac9b0b657bc60974a8769a534b766840a068079de070",
-      "size": 5112
+      "sha256": "0d9ddfd6b859b9254ed18015d0a3303e83fbd0f87d672f0b7babc2bf59663abe",
+      "size": 5199
     },
     "eol/mautic.json": {
-      "sha256": "7c42305d40b891f1047ca7ba7998c5911b59e26f45bab729656a271de8bbd1ab",
-      "size": 2621
+      "sha256": "cae7665a0f8c4bffaa645c15fb810aa0e7039bf0565ac4aa3d8ac076d92f7c00",
+      "size": 2773
     },
     "eol/mediawiki.json": {
-      "sha256": "1254b56c4ccc3e666d9ad9569c5404d725423ee68bcbaaa169fe2584113369b1",
-      "size": 1395
+      "sha256": "6618a5a6f4f5817fb95a988dc94d79a9bb7c8bd3307674cc995cfeef3acb044d",
+      "size": 1482
     },
     "eol/meilisearch.json": {
-      "sha256": "c582cb7b29596596c2d237e043a69a404995e0b0255e21e4617bff688815b10a",
-      "size": 5119
+      "sha256": "5bc8304b42378608dee808d6d19957d6de699e0f4b15899f3d901d952fcf301a",
+      "size": 5293
     },
     "eol/memcached.json": {
       "sha256": "c7541e50b8a5bd66172bd77581f9c11c660aab60918f7b899b06f5df9bbedc50",
       "size": 254
     },
     "eol/metabase.json": {
-      "sha256": "04d3a33807293aa1669d3cac70108bae55673e1c199b8e3499b827b33677859f",
-      "size": 4601
+      "sha256": "fc3480458b364468642028e595b16ddbe9cdbcf2b9c39c56209af9789018b979",
+      "size": 4688
     },
     "eol/metallb.json": {
       "sha256": "6e9803178a8a46317fc7d88d926736fea38f7e4a41156a008a492f6b267e34a9",
@@ -1147,8 +1147,8 @@
       "size": 1615
     },
     "eol/motorola-mobility.json": {
-      "sha256": "c5984699c7ab2d502b25f952d476309860f2bdcb6dad4da212421943a2a7e982",
-      "size": 15204
+      "sha256": "1cf745a3282cb4ae833abe291ea365a3ba183cc726dac2b94a2f255179a257aa",
+      "size": 15308
     },
     "eol/msexchange.json": {
       "sha256": "6bbe41a2b70267c5a684c29976a244e2e53b1c43ec8eb9a3512bd33fa632f2e5",
@@ -1171,11 +1171,11 @@
       "size": 2637
     },
     "eol/neo4j.json": {
-      "sha256": "af3da899ae20e6de31b53e2489c5e76ae91bc5e8c19e7e31f8e7099e7d9e50dd",
-      "size": 6379
+      "sha256": "ef4be0371fbeaf7ac3361ba4dadb4ee04ac0af989ff06ce28805f704bce858ce",
+      "size": 6469
     },
     "eol/neos.json": {
-      "sha256": "d546aec934dbed8e1c9eb5d967cfd25abf50479746102241446cd36097a0506c",
+      "sha256": "81a0165f1896e20e196e61e909cec53aef692d903273fee63367947dc5e05f5a",
       "size": 1038
     },
     "eol/nestjs.json": {
@@ -1203,8 +1203,8 @@
       "size": 914
     },
     "eol/nexus.json": {
-      "sha256": "c4152d8ae2ce6c3df312d04669d5a411d43e37f03b7606bf6fb277c056b03e26",
-      "size": 8166
+      "sha256": "2406ef5c65e061a00e075e2049a55355e5cfba2d22c27369cc107326f5e20b97",
+      "size": 8282
     },
     "eol/nginx.json": {
       "sha256": "84fa140b3738839cf86823998ac929b4851f7b426d54b83d0153bd6fa3aced71",
@@ -1227,8 +1227,8 @@
       "size": 5760
     },
     "eol/nomad.json": {
-      "sha256": "1455e699693f02744a4116e1450bfb0dfabe91b9c970d0a8290fb92c80da3a39",
-      "size": 1289
+      "sha256": "239d54fdb2e8764bff397fab1c6fb3c44f9de06bfd1dbbbbfa11d1b059c04c5a",
+      "size": 1296
     },
     "eol/notepad-plus-plus.json": {
       "sha256": "70d4abc3e439f966679c0338c8025ea40d96caabe915a7d18e5a53636542621a",
@@ -1239,19 +1239,19 @@
       "size": 1650
     },
     "eol/nura.json": {
-      "sha256": "cd2d1e675a9e8e79e539a9b2f3a7f7e8e80b3326c86b8104f92ca0faa2f0fbb8",
-      "size": 91
+      "sha256": "e010cc5e5bad472c1596693416fb7ad56dc2f96f916fc54cecba2fbecbd7835f",
+      "size": 179
     },
     "eol/nutanix-aos.json": {
-      "sha256": "8cc89356e42c8885cf5f5b391b4ca4eef87b2ac263c839589738c9bb8db8929d",
-      "size": 2657
+      "sha256": "96a0b5b5c5cf4907b12bc8185a47720c200547a42d0eaa15e79c03727bd0e52e",
+      "size": 2773
     },
     "eol/nutanix-files.json": {
-      "sha256": "8ebe19ea9867328eace11aaef8ee045cee7e24243056bd67ea72928f27fe29e9",
+      "sha256": "8bc654ef3c24cc83dd55fbf21de8708818f09dc26ce78785781ac93f0a9ece6f",
       "size": 1598
     },
     "eol/nutanix-prism.json": {
-      "sha256": "d302ed09e6eb248106ff01b54048dfbe4edde2679d9cf4f4cd31ee1a46c1f16d",
+      "sha256": "acafd4b4abdcf65c9344a2faa8502bf22dda5ff9d672dc2e76598f6ae148c960",
       "size": 3242
     },
     "eol/nuxt.json": {
@@ -1267,8 +1267,8 @@
       "size": 6025
     },
     "eol/nvm.json": {
-      "sha256": "7744f3e0d1e6592b62f0ff00c578fb156c7d69267233700fd5ad8ea226deabfd",
-      "size": 3554
+      "sha256": "902b137a54d362ce77db93753fc8b6342310b5ac3b08044de0717d1526c3bbe6",
+      "size": 3641
     },
     "eol/office.json": {
       "sha256": "ce95227f5564908ecc3e0bd88fa9c9c47313d1e03a65c7479148f3d229986dc8",
@@ -1283,8 +1283,8 @@
       "size": 171
     },
     "eol/openai-api-models.json": {
-      "sha256": "26c96a0aee40f473c8f8103db5548000637cb9e367f358d2c111b8e240a13bc5",
-      "size": 11652
+      "sha256": "53ad6694c4f6391d7a09a0b20c43d17d9f56ca4ebad15f380ef1a6d314aff7bc",
+      "size": 11901
     },
     "eol/openbao.json": {
       "sha256": "186f2a5828d8e4e02104bfb3cf951830535899e6b3b34a4490e5338a4937e36f",
@@ -1295,7 +1295,7 @@
       "size": 5163
     },
     "eol/openjdk-builds-from-oracle.json": {
-      "sha256": "c9988022b3b8fc84ba7be01926c5faf33ba1c77ddb417add087f1cac8c6e2dcd",
+      "sha256": "974825524e029142e6dd53141029abd0bb85a52719b5ab81f2ee680642c08ce1",
       "size": 1617
     },
     "eol/opensearch.json": {
@@ -1307,8 +1307,8 @@
       "size": 1752
     },
     "eol/opensuse.json": {
-      "sha256": "424bc16ad8bc1d27ab7539ac1e3c9a71d8fb195d68e034bca7ea22e78752c747",
-      "size": 1830
+      "sha256": "aca807f9a8a84b39575a791f86af746333c661a6ffe798a881200d85c78a2aa9",
+      "size": 1917
     },
     "eol/opentofu.json": {
       "sha256": "1a11d56b054ecde020e232f794a74a4bed62b9822611f3153584b172f4bfb9fb",
@@ -1319,8 +1319,8 @@
       "size": 793
     },
     "eol/openwrt.json": {
-      "sha256": "49c64b6ca9e60565f1694956f5a0ca7e6bf3bb8086bb26d0418ed3c0fec4c035",
-      "size": 924
+      "sha256": "4966c72354a3650a886b02f1e2657ff909898d8ec668c1ff926464a3e70130bf",
+      "size": 931
     },
     "eol/openzfs.json": {
       "sha256": "cfbe16b79acd0fda1e580038b2e01b4d8a06b67c067e3209565a13055dae30d7",
@@ -1415,8 +1415,8 @@
       "size": 4504
     },
     "eol/plesk.json": {
-      "sha256": "7995bd044b9f4b2f3c06d7d22ba1ce90435cd06ee0f85aaf588bcf224480b6ee",
-      "size": 3148
+      "sha256": "aa4ca64bd4e2e31cced8a2335b5fffc6f49a7d23a390d47b4758e3652bc977cf",
+      "size": 3238
     },
     "eol/plone.json": {
       "sha256": "e6f897cbbc20fe44b389b99a691d5ab2695a22f1ff5d5452d332dd8ebcf2b3a4",
@@ -1427,12 +1427,12 @@
       "size": 755
     },
     "eol/podman.json": {
-      "sha256": "8e0b76868a518b1e264c6a378c97bea837477013406c5ad5b3ced5241d9d3285",
+      "sha256": "f176ab418a7be2b551d645720faf89c5f35515db4734f8edc4fbd6a41b606fa0",
       "size": 2318
     },
     "eol/pop-os.json": {
-      "sha256": "2251e62b9d537909a80236b77fdd23f37a73ca602eef3e8339f6cdc2a83206c6",
-      "size": 971
+      "sha256": "5fc6605139107bceba83307f591d49cfa3c7a97a5f8a4cb8411e9a52d7dfd7c1",
+      "size": 1059
     },
     "eol/postfix.json": {
       "sha256": "286529b68435f683713e4a4c7f9568e80768e600be2209211d63ec0e542bd745",
@@ -1459,8 +1459,8 @@
       "size": 566
     },
     "eol/prometheus.json": {
-      "sha256": "c352c1f2cf33cb7f0ec4d131e277081008e7363d48963eec4582ff7331e8db32",
-      "size": 3212
+      "sha256": "1d472130db5bdc39629b4eb2f70abdfc139280e37325f263bff78e409209099e",
+      "size": 3299
     },
     "eol/protractor.json": {
       "sha256": "9a1eeee3c0edf31acd58bd811917cf8c49b1fbbdc890dd83840418f7fc1acce5",
@@ -1491,12 +1491,12 @@
       "size": 2563
     },
     "eol/qt.json": {
-      "sha256": "613a272068a35038a29fb24742e10cfdbe7de97729420030b67ef56877878637",
+      "sha256": "c8b1813e68c10fb888b3ff498c8d482821558e96260c0ee28d8610c542fa93d5",
       "size": 2428
     },
     "eol/quarkus-framework.json": {
-      "sha256": "1b5c9385f4b0c029be79a6e0ea5db3a7671e0bf6f666e1d6ac5a81a5503b0c56",
-      "size": 7051
+      "sha256": "54c8f864a2d2d6d55ffeeba94dcf07622cb39d8e9c3c7acd049f071be9eb8d10",
+      "size": 7167
     },
     "eol/quasar.json": {
       "sha256": "b904f5571ff8d7224669cba1adc127b83c3b43b6d8a802c0485e29de7c71fecd",
@@ -1507,20 +1507,20 @@
       "size": 2344
     },
     "eol/rails.json": {
-      "sha256": "9e83586f455e320cea0c4f7720e60875185f1cdcaefafea8c6de5cd35c97d034",
+      "sha256": "427e74008a5f88c5056e72564a4b11fa531ca3ee5868cea6065bfc1655b294d5",
       "size": 1268
     },
     "eol/rancher.json": {
-      "sha256": "c0c0037157370128c2fc1ed4481327d6ad592123f7c618ebb8e2c1b63e5433b7",
-      "size": 1964
+      "sha256": "129e434cc128649fa26362375c76d1efe175837e76fae888d7bc14b114e1b920",
+      "size": 2065
     },
     "eol/raspberry-pi.json": {
       "sha256": "86fabdd74f3cae2e12d0a6604fa1de4041bd0dfe55b6bd857953411bddf2448d",
       "size": 2083
     },
     "eol/react-native.json": {
-      "sha256": "91385acec97fd5f4064d4b9b1a518cd17a71fe6a6a70cd39e6fa402e4d1a2372",
-      "size": 3330
+      "sha256": "859a5605c9cf4f6e5bbca1da29fcfeb3bfa19d5902267fe26387b26b65fb826c",
+      "size": 3446
     },
     "eol/react.json": {
       "sha256": "59d7d0de011c5f2afe8d8f1aba6409212755baa7279ca824b7070d9c0e960921",
@@ -1531,12 +1531,12 @@
       "size": 611
     },
     "eol/red-hat-openshift.json": {
-      "sha256": "ce45e016caf675d70528d10d18306a37004be53a97d4fcc39f3c2a7ac28e9f85",
-      "size": 3386
+      "sha256": "8b637cb67f4b696daa4d242d95ff6c909eeaae635d4859a2f38d08f9166368b5",
+      "size": 3400
     },
     "eol/redhat-build-of-openjdk.json": {
-      "sha256": "447db16d1de54a43d43feb62470827ba740c72162e7ceb4aedbb6ae5fb88e616",
-      "size": 595
+      "sha256": "f6c7e0218ff019cfbfb30279e93cb80f7d405299933512175794d269426f39a2",
+      "size": 838
     },
     "eol/redhat-jboss-eap.json": {
       "sha256": "fee121feee845039536aa78e84cb7ac4af3d967432711af9c7a77478ee2c50e9",
@@ -1555,8 +1555,8 @@
       "size": 842
     },
     "eol/renovate.json": {
-      "sha256": "327e66f7a861d3141706a5ae3bb1660c54cf32fa670e79f1109c1fe958d23f0c",
-      "size": 421
+      "sha256": "6dee370721fb1a1195461d15859c03b69b9d3721b858242572a4fcae47ed1d86",
+      "size": 506
     },
     "eol/rhel.json": {
       "sha256": "e767ac97397c3d030f66be78b722820cc41994ffc8e673e7382a128fdc870945",
@@ -1567,8 +1567,8 @@
       "size": 493
     },
     "eol/rocket-chat.json": {
-      "sha256": "8c88e86ab39bd55fe51a43bcdac004a68458ac78fe2be09aefc8c99911aa0757",
-      "size": 9335
+      "sha256": "1050ac66c938563f90071f211450bb62760b32fa1d86ecf10f4ffe25302fea8d",
+      "size": 9450
     },
     "eol/rocky-linux.json": {
       "sha256": "24c039c83793f5809265f3644d2dd1ca680402bab733acc86d51b066a1d4ebb3",
@@ -1587,7 +1587,7 @@
       "size": 857
     },
     "eol/routeros.json": {
-      "sha256": "936856e1a5cbd5b38155e1862b443bc20ab463935b87aac4f734a5e5e100d26e",
+      "sha256": "af8561d391e0fce6bfa910dc405f9da4131d47c1e8fd59b2b4c2097b756783df",
       "size": 7516
     },
     "eol/rtpengine.json": {
@@ -1595,7 +1595,7 @@
       "size": 2350
     },
     "eol/ruby.json": {
-      "sha256": "d23fbc4ac10463d38558d78e3ae36f71cc2f6be6ad8dd3f0d1d3b0af0ced4786",
+      "sha256": "132ec7ca8fcd5d73918eeef016f40075e7fbde0a32b38964bcb133a906b64529",
       "size": 1383
     },
     "eol/rust.json": {
@@ -1611,16 +1611,16 @@
       "size": 3699
     },
     "eol/samsung-galaxy-tab.json": {
-      "sha256": "88c9ab7647a27656ef97384cd3523b3d8674e0579062834f1f738c2846fd796f",
-      "size": 10013
+      "sha256": "9974831f46f47f4cb5c8be1915cb944930c969df7db89238f3495732186e77c6",
+      "size": 10272
     },
     "eol/samsung-galaxy-watch.json": {
       "sha256": "0edf2143f6f058fc5be844c01f787333eeeb875c9d1ba049f6c1349b6ca17181",
       "size": 1982
     },
     "eol/samsung-mobile.json": {
-      "sha256": "50470603c379cb40070eac8241bf2a7ade68cad81ff32abee9e1ec08a683ff52",
-      "size": 51748
+      "sha256": "85593426ee935501c6d116c3e2100bfbc9bbf6b8408f84948c633b950fc587a0",
+      "size": 52605
     },
     "eol/sapmachine.json": {
       "sha256": "ec5755c2060915030923f8ffaed4003e6d491f40db85834a8bc3650f4bf061f4",
@@ -1635,7 +1635,7 @@
       "size": 692
     },
     "eol/shopware.json": {
-      "sha256": "5ca21670922c59ce6f75f89b882bc9ada18028b05309cdd6b80fc126dc22c1c3",
+      "sha256": "da22f3a32d118a8c363e9db96fec678a36e4e37f73f3f87b02f36b04b05cc6d8",
       "size": 1633
     },
     "eol/silverstripe.json": {
@@ -1651,8 +1651,8 @@
       "size": 3227
     },
     "eol/sns-firmware.json": {
-      "sha256": "9e6c16088bb81528eb4117d95d7ba61bc3b0a2ec1be7bb8202adf9ed7c68c9e1",
-      "size": 1708
+      "sha256": "236850d4153128f10a648f679ac582796645c3f060827156756894157ff3e839",
+      "size": 1823
     },
     "eol/sns-hardware.json": {
       "sha256": "7f724d825123e40d2fe02f9837d0b2515a5602d650845c7d87deff353566751b",
@@ -1667,12 +1667,12 @@
       "size": 722
     },
     "eol/sonarqube-community.json": {
-      "sha256": "5793b321d4ea4f2a4847719f5bcfa532a6499ac7d871bd6679ac02bcbf559bb9",
-      "size": 1462
+      "sha256": "fe88f1799642ce72cf76e40703b0b798b9dc9aba43381172d5811806961827f7",
+      "size": 1550
     },
     "eol/sonarqube-server.json": {
-      "sha256": "2e0c6eaec2133ee83145508cb690c452431ef20aa84756fe748e74bbc14cb526",
-      "size": 1754
+      "sha256": "24690fcd3413070abd498161dcd8be703b7fdd9074caef3b1f3c3ef4f128478a",
+      "size": 1872
     },
     "eol/sony-xperia.json": {
       "sha256": "164ed14ef5e74eb01ba97d43717692a16d9908e0e2cc8f7701b15a2d2dda4c00",
@@ -1683,24 +1683,24 @@
       "size": 416
     },
     "eol/splunk.json": {
-      "sha256": "abdf752088c6f0807eef9bd5e63719553d66b2bec7bb1259d72b9d6594a6a276",
-      "size": 1296
+      "sha256": "a30872a455a08f55c2a6ab704dca23b3c5593a1e4b5a2a9633b3f6a9e6d0dab6",
+      "size": 1470
     },
     "eol/spring-boot.json": {
-      "sha256": "f390626719b8f28359cdb83c4ff00f589a03dc03e5b32856e7b89a1626068662",
+      "sha256": "597b841d2ce06c04cab995c2be67cb32a6c36a3719e17c8cb08a4603bfd92b47",
       "size": 2217
     },
     "eol/spring-cloud.json": {
-      "sha256": "59772b47560b341449a1a956bb71ee4f0afa87c6cc2d50250638c3ab4a4d1ac2",
-      "size": 885
+      "sha256": "ad58d071ae6508e15f11902d359c919f1f9af476f2d7e5ccce2bc3b67d995d56",
+      "size": 1011
     },
     "eol/spring-framework.json": {
-      "sha256": "1f646dad52e255a36f60c31a4524c951aceab8910ff557db40dadaaafeadd4b8",
+      "sha256": "04d520ffe5139083bda9fa1fa89babeff24731e7346bb02dfc1ee00e0688fa77",
       "size": 1335
     },
     "eol/spring-security.json": {
-      "sha256": "b7e1717886ada412798a9323bec0dcf41671ac77e969c9ac82dec8ddc8d05643",
-      "size": 2217
+      "sha256": "34e594df9b77daa4a331ff7b6a510291427dbce60053ee3c5af321567ceac3ae",
+      "size": 2340
     },
     "eol/sqlite.json": {
       "sha256": "5438bdf9174aeef214cc66d22fa4904c20a750c304bc59b40d4a8f8c6573d9b5",
@@ -1723,8 +1723,8 @@
       "size": 327
     },
     "eol/surface.json": {
-      "sha256": "1c55595397f07fdeb262537de66ea282280fe2164f8ad8e3875e124dbd6892e3",
-      "size": 6194
+      "sha256": "b6b54234fc112cb6b569be846dd52e51639118e6a4b885b54956734b5ed901ad",
+      "size": 6294
     },
     "eol/suse-linux-micro.json": {
       "sha256": "6226777d64e511d898dc9ff828abda313596585263fc5086846da03bdf060dbc",
@@ -1739,12 +1739,12 @@
       "size": 703
     },
     "eol/sylius.json": {
-      "sha256": "94b0a664e2179c4119bfd93db8539db8b398390a2e9e1c7cc20d14f086a89aac",
+      "sha256": "d88c737441342194b19edc39f1d319485e69217de44fff0a928d9c27b1138770",
       "size": 1273
     },
     "eol/symfony.json": {
-      "sha256": "47f62f045e8e89f588b09309e6dc8e7884d9015d6cc31af2f057201943736220",
-      "size": 3453
+      "sha256": "eac80d3af4ef2632255a8b99039cb267ded311206274d4f007fdf556fe1cfc99",
+      "size": 3568
     },
     "eol/tails.json": {
       "sha256": "64b0dcf48350284b60fc5d96b9e1864178ef1b6c743b453d5ee27dfb0870cde1",
@@ -1763,12 +1763,12 @@
       "size": 80
     },
     "eol/telegraf.json": {
-      "sha256": "baee182344d55e9fbbb873811aa2d38b62a55a469a9d9371a6f327338d657127",
-      "size": 3546
+      "sha256": "96ca4affdc7b2d6509beb2454b2bf0621b578a5ed705c53719e426471c021ee6",
+      "size": 3633
     },
     "eol/teleport.json": {
-      "sha256": "be5ee0d8c7a554df042b37508058e42a71f15cec5bd1aa32b53adf9135286396",
-      "size": 323
+      "sha256": "b08d77de6f6c4c5c6f47b3b9977f8c0bba8d68894f24df89eb7d1b1d521adf65",
+      "size": 451
     },
     "eol/terraform.json": {
       "sha256": "5b680a73a27ebd7dcaf0c52bcd66d538c878418b83fa91ac29b5604788fa4984",
@@ -1791,8 +1791,8 @@
       "size": 2513
     },
     "eol/truenas.json": {
-      "sha256": "3cf81294472ae057fd826590a29e86edfc68a4af952e0ee9189af890fb210daa",
-      "size": 413
+      "sha256": "a4c5a25529934012a509b00c4b66edca0f706b524502795a08f49b43f2370877",
+      "size": 498
     },
     "eol/tvos.json": {
       "sha256": "6c148eaa9985d8dba0a9914e61ac8bd924da63e1f45c82506f57dea878b45b88",
@@ -1803,20 +1803,20 @@
       "size": 248
     },
     "eol/typo3.json": {
-      "sha256": "f0eea55f9d2325f239c2a1d8e54a4e9be35da8d3896937e9b78f3c96b7e6fdd7",
-      "size": 1208
+      "sha256": "359ae8e76e930042e31633549f804ed723dd2d78d254a68a8d608d76bb3d45b1",
+      "size": 1494
     },
     "eol/ubuntu.json": {
-      "sha256": "f99c77f9ec75ad96d16fd5347c2d74a93c71a706fc5b2dce183c3c8f3ab54e21",
+      "sha256": "e99693711576c88cd0eb5a15932575ed9251fd6e8ff38165a03dd67eef772581",
       "size": 6663
     },
     "eol/umbraco.json": {
-      "sha256": "aab307fb25e8c58aba69cfdaef0e69322746ca7e9272834536875817b878c19f",
-      "size": 1481
+      "sha256": "03fca2dcda4a2ffe7007b67291d56a0824ef59e8b01f45dad2bc1147b92ae52b",
+      "size": 1595
     },
     "eol/unity.json": {
-      "sha256": "a69d61938bdcf535806c9db7f8d4fd241f8160a56637eb052a9a45e0c079b86b",
-      "size": 2380
+      "sha256": "a6055906b393b040d263a13a0336af31b8c6c0870cf68acdf95ae6c63d6e5a56",
+      "size": 2513
     },
     "eol/unrealircd.json": {
       "sha256": "6752b7c1d27fa18aa943b025679bbbaa64557e58a6dc813c1a18905027a106e0",
@@ -1825,6 +1825,10 @@
     "eol/valkey.json": {
       "sha256": "a4b8e6816b1151f8bc381c0858f4d85bc5f9dfe0c93d61bc2e0261cb1af032cb",
       "size": 693
+    },
+    "eol/varnish.json": {
+      "sha256": "ba5d4d20b2518a81bdbe6935bf40f4cb295fbd17a78885dd1736bc717aba1403",
+      "size": 347
     },
     "eol/vcenter.json": {
       "sha256": "54be0bed69c622f19e1a18511f5a3020e7f972f3c260e754177fb8a7209ae172",
@@ -1855,24 +1859,24 @@
       "size": 334
     },
     "eol/visual-cobol.json": {
-      "sha256": "c81673a8d126cad93848db8e18ad7ded91eb948fe6eb93437bf3310ce933c43e",
-      "size": 1036
+      "sha256": "d67b89e4d985620e303dc501a0bc4d8aa5d5e37471c7e691b9db21458c361860",
+      "size": 1210
     },
     "eol/visual-studio.json": {
-      "sha256": "a57dbb6046520a5557e7c836da2cc59dba543e630262600fef4a02f5ce1395b1",
-      "size": 4704
+      "sha256": "1a0beb96c6ab2e6e4cf250e50750dd138eed60f090f50cb86bcb4f623796eca1",
+      "size": 4792
     },
     "eol/vitess.json": {
       "sha256": "1b167655ccf2855fd7a9c3b287b545b1b084a025ef5b4ac4dc2f392ead3f615c",
       "size": 1023
     },
     "eol/vmware-cloud-foundation.json": {
-      "sha256": "a5d252c994476520ba8a4bd84ed9048a43c3f1920b78201f949b2ed0d443dd47",
+      "sha256": "ba891b3ca249a3e4eb8a126f5e32632864ab2393e3f35f6c814a54a13d01ac08",
       "size": 1381
     },
     "eol/vmware-harbor-registry.json": {
-      "sha256": "305e60b6d9df25b336d0a40d326d0eb262985a062e5d56b9f65717d2927762c1",
-      "size": 1123
+      "sha256": "e973ec268871bb1ff38ca5672c06ceee77aa99dd303fce5c8000733dbf2aff6d",
+      "size": 1363
     },
     "eol/vmware-srm.json": {
       "sha256": "5db02e72b188b7b983d0f5096c0c64003c4c774f8da154489685c599a2382a60",
@@ -1919,20 +1923,20 @@
       "size": 2021
     },
     "eol/windows-server.json": {
-      "sha256": "f02b2109961beb5164310a60c12c36a4fb54a3f620194509290c55689e304f7b",
+      "sha256": "34959bde358dd4401527263689a54fe128bcd0893a7a53a5da1a04b493efccc0",
       "size": 3011
     },
     "eol/windows.json": {
-      "sha256": "6057dbda9a046b81a96f494ed1e19d3617518e5ab31c693b892a9c562bb3c1ba",
+      "sha256": "2c4f194552f1e84800e7b2d1577fdca2c0b443c9b54339ee8d0ea3afd986eb61",
       "size": 7419
     },
     "eol/wireshark.json": {
-      "sha256": "1e421709b7cde8842eb215b48d41539c0df32c0bd19810baf4c2e3f5d7ec87d3",
-      "size": 2168
+      "sha256": "04610229cd91befc4959e7b6778cb34bc7d809d51e7200789d25bdf5f2b25ba5",
+      "size": 2283
     },
     "eol/wordpress.json": {
-      "sha256": "eace7dbd475ffe5ef15d36b16127ca6a6763d7768cd8b4f0e525bc043267253e",
-      "size": 6262
+      "sha256": "be2b633b991573a4955ccdd43e7c8a116b5fa70d8def729a277b41572ff9eb8f",
+      "size": 6370
     },
     "eol/xcp-ng.json": {
       "sha256": "644ed39f4d3ac6b4c7e296fa68349551778270e88ed8099c2bf65c53820c044b",
@@ -1947,8 +1951,8 @@
       "size": 1379
     },
     "eol/youtrack.json": {
-      "sha256": "3743c1edf657db6566a105aa2620ed7b1fbd3e3e5ef737aae0ce94824362b556",
-      "size": 2118
+      "sha256": "f168eeea8bcdcba17e246fe46987bdad57fcb5fe31b9f365175bbb44694faf4b",
+      "size": 2207
     },
     "eol/zabbix.json": {
       "sha256": "c255597849b954035fb824d3a7d24fa5a0f598acbe40399f9fa862b54dab9007",
@@ -1963,16 +1967,16 @@
       "size": 2568
     },
     "eol/zookeeper.json": {
-      "sha256": "e4d3c8da465e02e32a6a5a4831c542bb9a6f108fcf1951ca9ece4def7db66e59",
-      "size": 663
+      "sha256": "952997a3c2a073e6ab80c8e4c83253f022a4caa87cf83cfb6c90c59e46001c25",
+      "size": 779
     },
     "kev.json": {
       "sha256": "29cb931a15906098f26685180cdd8514a8c532eeb076286b90a2721947f2052c",
       "size": 262259
     },
     "products.json": {
-      "sha256": "02c37b9dd89e91c2c7b8adab1b29dda8036e86288e2a8f8a33d11a2f3dba9ec2",
-      "size": 82307
+      "sha256": "633d8a6f2a3e9d0057a7daae151eda0174b737bf99bce594f8cd1f5b40cb5308",
+      "size": 85809
     },
     "profiles.json": {
       "sha256": "de569a287932f84b3e060361d1e91bc9177b6c8b42ec0c0eff887c9a0171863d",
@@ -1982,6 +1986,6 @@
   "kev_catalog_version": "2026.10.30",
   "kev_date": "2026-10-30",
   "min_tool_version": "0.7.0",
-  "release_id": "main-eol-2026-11-25",
-  "upstream_commit": "eda9a80a585f657ae432767e256939f9c0b36166"
+  "release_id": "main-eol-2026-12-21",
+  "upstream_commit": "515bdc6bbe2c6697e5b89b1039a8818f75846efc"
 }

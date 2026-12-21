@@ -1,5 +1,17 @@
 [
   {
+    "cycle": "galaxy-tab-s12-ultra",
+    "eol": "2033-09-30",
+    "releaseDate": "2026-10-07",
+    "support": "2033-09-30"
+  },
+  {
+    "cycle": "galaxy-tab-s12+",
+    "eol": "2033-09-30",
+    "releaseDate": "2026-10-07",
+    "support": "2033-09-30"
+  },
+  {
     "cycle": "galaxy-tab-a11+",
     "eol": "2031-12-30",
     "releaseDate": "2025-12-30",

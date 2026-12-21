@@ -1,5 +1,10 @@
 [
   {
+    "cycle": "11.45",
+    "eol": "2027-12-15",
+    "releaseDate": "2026-12-15"
+  },
+  {
     "cycle": "11.46",
     "eol": false,
     "releaseDate": "2026-07-15"

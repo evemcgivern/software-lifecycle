@@ -15,17 +15,17 @@
   },
   {
     "cycle": "25.10",
-    "eol": "2026-07-01",
+    "eol": "2026-07-09",
     "extendedSupport": false,
     "releaseDate": "2025-10-09",
-    "support": "2026-07-01"
+    "support": "2026-07-09"
   },
   {
     "cycle": "25.04",
-    "eol": "2026-01-17",
+    "eol": "2026-01-15",
     "extendedSupport": false,
     "releaseDate": "2025-04-17",
-    "support": "2026-01-17"
+    "support": "2026-01-15"
   },
   {
     "cycle": "24.10",

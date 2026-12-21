@@ -1,9 +1,15 @@
 [
   {
-    "cycle": "25",
+    "cycle": "26",
     "eol": false,
-    "releaseDate": "2025-02-03",
+    "releaseDate": "2026-04-13",
     "support": true
+  },
+  {
+    "cycle": "25",
+    "eol": "2027-08-31",
+    "releaseDate": "2025-02-03",
+    "support": "2026-04-13"
   },
   {
     "cycle": "24",
