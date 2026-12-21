@@ -83,11 +83,14 @@ def changed_catalog(runner, repo):
 
 
 def simulate(eol_days, kev_days=0, suite=True, catalog_change=False,
-             curation_names=None, tail=3000, pattern=None, flags=None):
+             curation_names=None, tail=3000, pattern=None, flags=None,
+             generated_floor=None):
     """Apply the workflow's manifest step to a copy; return suite output.
 
     catalog_change stages a changed catalog (see changed_catalog);
-    curation_names puts that product id in the copy's curation.json first.
+    curation_names puts that product id in the copy's curation.json first;
+    generated_floor sets the copy's generated_correct_min (never the real
+    floor.json).
     The suite runs with the step's own env flags (SWLC_WEEKLY_JOB) and
     SWLC_GATE_SIM. With pattern, only those test files run, verbose, with
     flags (default: the step's flags, no SWLC_GATE_SIM)."""
@@ -105,6 +108,12 @@ def simulate(eol_days, kev_days=0, suite=True, catalog_change=False,
         copy = json.loads(mpath.read_text("utf-8"))
         copy["kev_date"] = kev_day
         mpath.write_text(json.dumps(copy), encoding="utf-8")
+
+        if generated_floor is not None:
+            fpath = repo / "tests" / "benchmark" / "floor.json"
+            floor = json.loads(fpath.read_text("utf-8"))
+            floor["generated_correct_min"] = generated_floor
+            fpath.write_text(json.dumps(floor), encoding="utf-8")
 
         if curation_names:
             cpath = repo / "data" / "curation.json"
@@ -186,13 +195,19 @@ class WeeklyGateSimulation(unittest.TestCase):
         # The retitled product has generated gold rows. With the flags the
         # workflow sets, the generated floor is reported and the benchmark
         # passes; with no flag (a pull request or a local run) it fails.
+        # The copy's floor is the current generated count, so the retitle
+        # always crosses it, whatever headroom the real floor has.
+        import test_benchmark
+        now = test_benchmark.tally(test_benchmark.run_gold(
+            test_benchmark.read_gold()))["generated"]["correct"]
         code, out = simulate(eol_days=30, catalog_change=True,
-                             pattern="test_benchmark.py", tail=None)
+                             pattern="test_benchmark.py", tail=None,
+                             generated_floor=now)
         self.assertEqual(code, 0, out[-1500:])
         self.assertIn("reported, not gating", out)
         code, out = simulate(eol_days=30, catalog_change=True,
                              pattern="test_benchmark.py", flags={},
-                             tail=None)
+                             tail=None, generated_floor=now)
         self.assertNotEqual(code, 0, out[-1500:])
         self.assertIn("generated correct fell below the floor", out)
 
