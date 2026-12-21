@@ -1,12 +1,17 @@
 [
   {
+    "cycle": "3.24",
+    "eol": false,
+    "releaseDate": "2026-12-09"
+  },
+  {
     "cycle": "3.23",
     "eol": false,
     "releaseDate": "2026-07-09"
   },
   {
     "cycle": "3.22",
-    "eol": false,
+    "eol": "2026-12-09",
     "releaseDate": "2026-03-09"
   },
   {

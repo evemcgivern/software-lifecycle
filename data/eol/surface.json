@@ -1,5 +1,10 @@
 [
   {
+    "cycle": "rtx-spark-dev-box",
+    "eol": "2032-11-24",
+    "releaseDate": "2026-11-24"
+  },
+  {
     "cycle": "laptop-ultra",
     "eol": "2032-10-16",
     "releaseDate": "2026-10-16"
@@ -76,12 +81,12 @@
   },
   {
     "cycle": "pro-11th-edition-snapdragon",
-    "eol": "2030-09-10",
+    "eol": "2031-06-30",
     "releaseDate": "2024-06-18"
   },
   {
     "cycle": "laptop-7th-edition-snapdragon",
-    "eol": "2030-09-10",
+    "eol": "2031-06-30",
     "releaseDate": "2024-06-18"
   },
   {

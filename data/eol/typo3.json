@@ -16,28 +16,28 @@
   {
     "cycle": "12",
     "eol": "2026-04-30",
-    "extendedSupport": "2029-04-30",
+    "extendedSupport": "2030-04-30",
     "releaseDate": "2022-10-04",
     "support": "2024-10-31"
   },
   {
     "cycle": "11",
     "eol": "2024-10-31",
-    "extendedSupport": "2027-10-31",
+    "extendedSupport": "2028-10-31",
     "releaseDate": "2020-12-22",
     "support": "2023-03-31"
   },
   {
     "cycle": "10",
     "eol": "2023-04-30",
-    "extendedSupport": "2026-04-30",
+    "extendedSupport": "2027-04-30",
     "releaseDate": "2019-07-23",
     "support": "2021-10-31"
   },
   {
     "cycle": "9",
     "eol": "2021-09-30",
-    "extendedSupport": "2024-09-30",
+    "extendedSupport": "2025-09-30",
     "releaseDate": "2017-12-12",
     "support": "2020-04-30"
   },
@@ -50,9 +50,23 @@
   },
   {
     "cycle": "7",
-    "eol": "2018-12-01",
+    "eol": "2018-11-27",
     "extendedSupport": "2022-11-30",
     "releaseDate": "2014-12-02",
     "support": "2017-04-01"
+  },
+  {
+    "cycle": "6",
+    "eol": "2013-04-30",
+    "extendedSupport": "2016-04-30",
+    "releaseDate": "2012-11-27",
+    "support": false
+  },
+  {
+    "cycle": "4",
+    "eol": "2009-07-03",
+    "extendedSupport": "2012-07-03",
+    "releaseDate": "2006-04-07",
+    "support": false
   }
 ]

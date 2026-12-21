@@ -19,7 +19,7 @@
   },
   {
     "cycle": "4.1",
-    "eol": false,
+    "eol": "2026-10-26",
     "extendedSupport": "2027-10-15",
     "releaseDate": "2025-09-02"
   },

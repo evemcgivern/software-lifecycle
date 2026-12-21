@@ -6,7 +6,7 @@
   },
   {
     "cycle": "1.14",
-    "eol": true,
+    "eol": false,
     "releaseDate": "2020-05-27"
   },
   {

@@ -20,7 +20,7 @@
   {
     "cycle": "1.21",
     "eol": "2026-04-13",
-    "extendedSupport": false,
+    "extendedSupport": "2027-04-30",
     "releaseDate": "2025-10-21"
   },
   {
@@ -32,7 +32,7 @@
   {
     "cycle": "1.19",
     "eol": "2025-06-23",
-    "extendedSupport": true,
+    "extendedSupport": "2027-04-30",
     "releaseDate": "2025-03-04"
   },
   {
@@ -50,7 +50,7 @@
   {
     "cycle": "1.16",
     "eol": "2024-06-10",
-    "extendedSupport": true,
+    "extendedSupport": "2026-04-30",
     "releaseDate": "2024-03-25"
   },
   {

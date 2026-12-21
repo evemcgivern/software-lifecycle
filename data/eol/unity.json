@@ -1,7 +1,13 @@
 [
   {
+    "cycle": "6000.7",
+    "eol": "2028-12-09",
+    "extendedSupport": "2029-12-09",
+    "releaseDate": "2026-12-09"
+  },
+  {
     "cycle": "6000.6",
-    "eol": false,
+    "eol": "2026-12-09",
     "extendedSupport": false,
     "releaseDate": "2026-08-31"
   },

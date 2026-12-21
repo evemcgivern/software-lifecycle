@@ -1,5 +1,47 @@
 [
   {
+    "cycle": "w27",
+    "eol": false,
+    "releaseDate": "2026-10-29",
+    "support": true
+  },
+  {
+    "cycle": "galaxy-f70-5g",
+    "eol": "2031-10-18",
+    "releaseDate": "2026-10-18",
+    "support": "2030-10-18"
+  },
+  {
+    "cycle": "galaxy-m08",
+    "eol": "2032-09-30",
+    "releaseDate": "2026-10-08",
+    "support": "2032-09-30"
+  },
+  {
+    "cycle": "galaxy-f08",
+    "eol": "2032-09-30",
+    "releaseDate": "2026-10-08",
+    "support": "2032-09-30"
+  },
+  {
+    "cycle": "galaxy-a08",
+    "eol": "2032-09-30",
+    "releaseDate": "2026-09-21",
+    "support": "2032-09-30"
+  },
+  {
+    "cycle": "galaxy-a07s",
+    "eol": "2032-08-31",
+    "releaseDate": "2026-09-21",
+    "support": "2032-08-31"
+  },
+  {
+    "cycle": "galaxy-a18",
+    "eol": "2032-10-31",
+    "releaseDate": "2026-09-15",
+    "support": "2032-10-31"
+  },
+  {
     "cycle": "galaxy-s26-fe",
     "eol": "2033-09-04",
     "releaseDate": "2026-09-04",
@@ -583,13 +625,13 @@
   },
   {
     "cycle": "galaxy-m04",
-    "eol": false,
+    "eol": "2026-12-08",
     "releaseDate": "2022-12-16",
     "support": "2024-12-16"
   },
   {
     "cycle": "galaxy-a04e",
-    "eol": false,
+    "eol": "2026-12-08",
     "releaseDate": "2022-11-07",
     "support": true
   },
@@ -607,7 +649,7 @@
   },
   {
     "cycle": "galaxy-a04",
-    "eol": false,
+    "eol": "2026-12-02",
     "releaseDate": "2022-10-10",
     "support": true
   },

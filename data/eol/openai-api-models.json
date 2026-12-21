@@ -1,5 +1,17 @@
 [
   {
+    "cycle": "gpt-live-1.2",
+    "eol": false,
+    "releaseDate": "2026-12-18",
+    "support": true
+  },
+  {
+    "cycle": "gpt-6.3-astra",
+    "eol": false,
+    "releaseDate": "2026-12-11",
+    "support": true
+  },
+  {
     "cycle": "gpt-live-1.1",
     "eol": false,
     "releaseDate": "2026-11-19",
@@ -115,9 +127,9 @@
   },
   {
     "cycle": "gpt-live-1",
-    "eol": false,
+    "eol": "2027-06-01",
     "releaseDate": "2026-07-08",
-    "support": true
+    "support": "2026-12-01"
   },
   {
     "cycle": "gpt-realtime-2.1",
@@ -133,9 +145,9 @@
   },
   {
     "cycle": "gpt-realtime-2",
-    "eol": false,
+    "eol": "2027-06-01",
     "releaseDate": "2026-05-07",
-    "support": true
+    "support": "2026-12-01"
   },
   {
     "cycle": "gpt-realtime-translate",
