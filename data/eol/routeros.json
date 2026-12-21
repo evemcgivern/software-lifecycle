@@ -6,12 +6,12 @@
   },
   {
     "cycle": "7.24",
-    "eol": "2026-10-23",
+    "eol": false,
     "releaseDate": "2026-08-17"
   },
   {
     "cycle": "7.23",
-    "eol": false,
+    "eol": "2026-08-17",
     "releaseDate": "2026-05-26"
   },
   {

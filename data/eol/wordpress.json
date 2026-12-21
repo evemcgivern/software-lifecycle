@@ -1,9 +1,15 @@
 [
   {
+    "cycle": "7.2",
+    "eol": false,
+    "releaseDate": "2026-12-08",
+    "support": true
+  },
+  {
     "cycle": "7.1",
     "eol": false,
     "releaseDate": "2026-08-19",
-    "support": true
+    "support": "2026-12-08"
   },
   {
     "cycle": "7.0",

@@ -1,13 +1,18 @@
 [
   {
+    "cycle": "11.0",
+    "eol": "2028-12-08",
+    "releaseDate": "2026-12-08"
+  },
+  {
     "cycle": "10.5",
-    "eol": false,
+    "eol": "2028-09-29",
     "releaseDate": "2026-09-28"
   },
   {
     "cycle": "10.4",
     "eol": "2028-07-21",
-    "releaseDate": "2026-05-12"
+    "releaseDate": "2026-07-21"
   },
   {
     "cycle": "10.3",

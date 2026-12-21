@@ -61,7 +61,7 @@
   },
   {
     "cycle": "comet-lake",
-    "eol": false,
+    "eol": "2027-06-30",
     "releaseDate": "2019-08-21"
   },
   {

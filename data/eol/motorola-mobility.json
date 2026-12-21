@@ -1,5 +1,10 @@
 [
   {
+    "cycle": "motorola-signature-27",
+    "eol": "2033-11-30",
+    "releaseDate": "2026-11-01"
+  },
+  {
     "cycle": "motorola-edge-70-max",
     "eol": "2029-06-30",
     "releaseDate": "2026-06-01"

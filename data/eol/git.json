@@ -43,13 +43,13 @@
   },
   {
     "cycle": "2.49",
-    "eol": false,
+    "eol": "2026-11-10",
     "releaseDate": "2025-03-14",
     "support": "2025-06-16"
   },
   {
     "cycle": "2.48",
-    "eol": false,
+    "eol": "2026-11-10",
     "releaseDate": "2025-01-10",
     "support": "2025-03-14"
   },
