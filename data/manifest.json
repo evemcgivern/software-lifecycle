@@ -1,6 +1,6 @@
 {
   "data_format": 2,
-  "eol_date": "2026-12-21",
+  "eol_date": "2026-12-28",
   "files": {
     "aliases.json": {
       "sha256": "d5e44680c7a63b08c773bfccc74202abfae1e7cd0d513847837814de95d8906b",
@@ -147,8 +147,8 @@
       "size": 2422
     },
     "eol/apache-artemis.json": {
-      "sha256": "b778c467182774e7dcf016b7cd992561c968af6b028792905bbcd15a565943c2",
-      "size": 5113
+      "sha256": "3d1d0376832111aa0a83aef90a92eb1d8fe6340838fa79b6d426436f5a24bde9",
+      "size": 5200
     },
     "eol/apache-camel.json": {
       "sha256": "17e3f7b9129e5bc382dd0e5c8b33f606a294e21ccae31c674e2cef405c67535a",
@@ -167,8 +167,8 @@
       "size": 933
     },
     "eol/apache-flink.json": {
-      "sha256": "5b079ba302bcb652ad144a4a8896eb0b112dad787848f5ddfef33262994a3841",
-      "size": 667
+      "sha256": "5eb6f767fd0010315bedaa0e15ea082c28d710b2486deaa42e50bb8d41db6f4e",
+      "size": 746
     },
     "eol/apache-groovy.json": {
       "sha256": "4a1418d573199d65460e823cf9ceff738c84b956e86db1ee68ddb642a538bfa2",
@@ -219,8 +219,8 @@
       "size": 1259
     },
     "eol/api-platform.json": {
-      "sha256": "65f567e946dcad584c7f500dc76a5465e1f169c1e42aff5f41dcdfef9a19d2e8",
-      "size": 2267
+      "sha256": "f93431a8c43b6fbd6084013558adf9c8a806cd755f75e60a2cdeab14bf27e26d",
+      "size": 2274
     },
     "eol/apple-watch.json": {
       "sha256": "4ef034d9b4f75241b54a67670593b30d59104a51dd1243ffba201349b04fd702",
@@ -423,16 +423,16 @@
       "size": 1127
     },
     "eol/claude.json": {
-      "sha256": "4177d83c41afd88cce03905075b8e4c2b1f2451ce45c27cd90a2d87a1f689cbd",
-      "size": 4683
+      "sha256": "ffe7750f6910f83decaf5b8a94c77d5e78ab25f04a922c821ada20b4636a04ea",
+      "size": 4923
     },
     "eol/clear-linux.json": {
       "sha256": "a1ef1c3dd3015bd8cc9a83e00c08dca6d0f8f836d9b850cac430952a1e9e35d7",
       "size": 93
     },
     "eol/clickhouse.json": {
-      "sha256": "7df3b8950209469d32eb05a2a177dba79ff8de9bd325524ef869412d2a6dcb0d",
-      "size": 1988
+      "sha256": "19c0c7257f31bbff8ddf3a9b91e2c4e24c6d69858cdf8fff2bd10b94e768ad83",
+      "size": 2076
     },
     "eol/cloud-sql-auth-proxy.json": {
       "sha256": "8b001c7a555960fbc779a8a98f7b85b1968e265c4b6962c95325e04c1211dbdd",
@@ -483,8 +483,8 @@
       "size": 1847
     },
     "eol/contour.json": {
-      "sha256": "16a0c6843ca8e305570827279ced51f6fd4c00a028b421c11e024ca3a02e73b0",
-      "size": 866
+      "sha256": "c3e44be08d507b770f1b8924bac60ca49e78e8a578484d66d37d035e5c3e3498",
+      "size": 953
     },
     "eol/controlm.json": {
       "sha256": "e85bd688f0afd5b2ceb8027c70d0885bfb7fbb1794b5d2932fbf0192ed4bca46",
@@ -535,8 +535,8 @@
       "size": 507
     },
     "eol/discourse.json": {
-      "sha256": "6587237459ed0eb7b2b917d711986214a6f3fa836e177141bdecdfecf043c89c",
-      "size": 1336
+      "sha256": "a793172623409c6894f9ed014022fdb38e0680cd56bc75a11abdf36fa8eebf47",
+      "size": 1426
     },
     "eol/django.json": {
       "sha256": "c5d06398cc774bb5fe558a252d2ace1fcbb459e9104eacabd27752060bfba5dc",
@@ -567,8 +567,8 @@
       "size": 3349
     },
     "eol/drush.json": {
-      "sha256": "a17b38837ca3759e3fd5aa20f6c3e31f1e494ad4784d1981d13c878f37a0940a",
-      "size": 749
+      "sha256": "39645669501afbd8488c73fcb8966795467292244f7b822021481980a46cd1a1",
+      "size": 827
     },
     "eol/duckdb.json": {
       "sha256": "2bd04e48c6ab0db065486a56aa9ade37c14621dc6dc884d4c98d7ad6ae1104b0",
@@ -703,12 +703,12 @@
       "size": 1704
     },
     "eol/ghc.json": {
-      "sha256": "0ff168bbdfc17d773e10052a6ea699105cce61cbe81dd026c3783ae1eec0ee55",
-      "size": 1409
+      "sha256": "070d636dcbada4546b18e98c93e80820c31be933d590fe36f97ff52834cc4ef4",
+      "size": 1410
     },
     "eol/git.json": {
-      "sha256": "b5c9779f5cf0ce20157575bbdcbb9a9c53cd38107fda4e392b9c40aaa45c08dc",
-      "size": 1570
+      "sha256": "da480515cad4651f5786f0796208a47197159ccf182e78c6ba0dec8146782e9f",
+      "size": 1679
     },
     "eol/github-actions-runner-images.json": {
       "sha256": "ae8efc6ff4c0aff9b5847b07726507a5a52e2b452b8bf0cf29b21b2581dfab04",
@@ -767,8 +767,8 @@
       "size": 3576
     },
     "eol/grails.json": {
-      "sha256": "ba266fcbe4c31298268571fafad38156272489f7163c754ba003f8d17c0e8f21",
-      "size": 851
+      "sha256": "f7bde7cda7f1088c076c60f4298e664ecca82acffb4ce542e7a77eb5892df71a",
+      "size": 951
     },
     "eol/graylog.json": {
       "sha256": "cad2185775b193118341d321d7ddced499e5ba82dc7161f3cbff8d4df13f9f08",
@@ -955,8 +955,8 @@
       "size": 509
     },
     "eol/karpenter.json": {
-      "sha256": "98d7b64a6e6530cbfa3176a6535d29483c47ee0a7708cca1123ac7b99ae6bc5f",
-      "size": 1378
+      "sha256": "c966857bc01b9b952324ff6802964310e7db177e81d4aed6df9bb7c3cd6cddd8",
+      "size": 1465
     },
     "eol/kde-plasma.json": {
       "sha256": "ae58e12707ed12f2879f21035d2f0c635a95d2ac7caa01ddb0738bf15d2bb1af",
@@ -1035,8 +1035,8 @@
       "size": 1194
     },
     "eol/linux.json": {
-      "sha256": "dd357d4827eddadf63c4aaa619fac6959037fff651d7aafac6d0d9188d1954b6",
-      "size": 3286
+      "sha256": "62e0b50d281b9cc598e4d247dbfa73eead16d19a9a9ee342391c93a5cc3c9b3f",
+      "size": 3372
     },
     "eol/linuxmint.json": {
       "sha256": "ea041c707ee7b385b63ef5683d54b55bf435bf145e4cfe7644de69f1fcbdf439",
@@ -1215,8 +1215,8 @@
       "size": 3289
     },
     "eol/nixos.json": {
-      "sha256": "06d445a7594eb6d27669ba2f6d0f6a179d9a0db3590d31ee4eebb88012d67378",
-      "size": 2203
+      "sha256": "eaae7b69956ace742c9f23f7b3259a68216b4da1e65ae429782692aa9fbd7cda",
+      "size": 2291
     },
     "eol/nodejs.json": {
       "sha256": "d84c3c40575f59150c0429746eb11770ea2e2e63fc768d361b50192be377b409",
@@ -1283,8 +1283,8 @@
       "size": 171
     },
     "eol/openai-api-models.json": {
-      "sha256": "53ad6694c4f6391d7a09a0b20c43d17d9f56ca4ebad15f380ef1a6d314aff7bc",
-      "size": 11901
+      "sha256": "e39b141cd7fd38145735dfa186f34d5d9deef57e0b1f03b7f692683a70b1aefd",
+      "size": 12011
     },
     "eol/openbao.json": {
       "sha256": "186f2a5828d8e4e02104bfb3cf951830535899e6b3b34a4490e5338a4937e36f",
@@ -1627,8 +1627,8 @@
       "size": 1533
     },
     "eol/scala.json": {
-      "sha256": "037471425c5b45b4017a64ee37d648998a9933e09f8bde7d2771c5e1ac47700a",
-      "size": 1652
+      "sha256": "f98a8086fe270ec80099534dc69263072b9a78d13c180573340395b6ff78e269",
+      "size": 1666
     },
     "eol/sharepoint.json": {
       "sha256": "41a72117d3683736ef3a5659e34167a7c24362fc33ee871d1f865237639cf70e",
@@ -1755,8 +1755,8 @@
       "size": 1888
     },
     "eol/tarantool.json": {
-      "sha256": "bad18194c7ec19324b3f58a6c60f701cb4a81317f8b6b203bd6ebb95b11e6e18",
-      "size": 1691
+      "sha256": "64dc7486c5d10ba41eb916f324ccd9cc82a9de3e24f7c39d42f65fd7008c389d",
+      "size": 1771
     },
     "eol/tarteaucitron.json": {
       "sha256": "cbf936f5be9c4f4398539c00ff5019192fef0a64807f8554aebed22a73692803",
@@ -1986,6 +1986,6 @@
   "kev_catalog_version": "2026.10.30",
   "kev_date": "2026-10-30",
   "min_tool_version": "0.7.0",
-  "release_id": "main-eol-2026-12-21",
-  "upstream_commit": "515bdc6bbe2c6697e5b89b1039a8818f75846efc"
+  "release_id": "main-eol-2026-12-28",
+  "upstream_commit": "04b0732fbc1f428c0aa32d78d678acec1f13e551"
 }
