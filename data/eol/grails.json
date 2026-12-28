@@ -1,5 +1,11 @@
 [
   {
+    "cycle": "8.1",
+    "eol": false,
+    "releaseDate": "2026-12-13",
+    "support": true
+  },
+  {
     "cycle": "8.0",
     "eol": false,
     "releaseDate": "2026-10-04",
